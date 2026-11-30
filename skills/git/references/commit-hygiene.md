@@ -2,7 +2,7 @@
 
 A commit is a unit of change that another person will read. Most of them read it months later, with no context, trying to answer one of three questions: what changed, why, and what happens if I revert this.
 
-Commit hygiene is the discipline of making all three answerable. It is not a style preference â€” a bad commit is a maintenance cost paid by everyone who touches the code afterwards.
+Commit hygiene is the discipline of making all three answerable. It is not a style preference — a bad commit is a maintenance cost paid by everyone who touches the code afterwards.
 
 ## 1. What makes a commit reviewable
 
@@ -29,7 +29,7 @@ How to decide whether two changes are one:
 | Did one become necessary because of the other? | Yes | No |
 | Are they both required for the commit to build? | Yes | No |
 
-The last row is the operative one for refactoring: a pure refactor that must precede a feature change is a **separate** commit, because it stands alone. `RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md` Â§6 states it: related changes together, unrelated changes separate. `workflows/refactoring.md` exists because a refactor mixed with a behaviour change is unreviewable.
+The last row is the operative one for refactoring: a pure refactor that must precede a feature change is a **separate** commit, because it stands alone. `RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md` §6 states it: related changes together, unrelated changes separate. `workflows/refactoring.md` exists because a refactor mixed with a behaviour change is unreviewable.
 
 The practical mechanism is `git add -p`: stage the hunks that belong to this commit, commit, then stage the rest. Most hygiene problems are solved here, before any history rewriting is needed.
 
@@ -37,7 +37,7 @@ The practical mechanism is `git add -p`: stage the hunks that belong to this com
 
 > **The diff says what. The message says why.**
 
-A message that restates the diff is worthless â€” the reader can already see the diff. The message exists for the information the diff cannot carry:
+A message that restates the diff is worthless — the reader can already see the diff. The message exists for the information the diff cannot carry:
 
 - **The problem this change addresses.**
 - **The alternative rejected, and why.** This is the highest-value line in most commit bodies, because it is the one nobody can reconstruct.
@@ -62,10 +62,10 @@ Rules for each part:
 | Part | Rule |
 |---|---|
 | **Subject** | Imperative mood ("add", not "added" or "adds"). Under ~72 characters. No trailing period. |
-| **Type** | One of the Conventional Commits set (Â§4) where the repository uses them. |
+| **Type** | One of the Conventional Commits set (§4) where the repository uses them. |
 | **Scope** | The affected component, in the project's own vocabulary. Optional. |
 | **Body** | Wrapped at ~72 characters. Explains *why*, in full sentences. |
-| **Reference** | Ticket, ADR, or incident ID â€” the place the full discussion lives. |
+| **Reference** | Ticket, ADR, or incident ID — the place the full discussion lives. |
 
 ## 4. Conventional Commits, and when it earns its keep
 
@@ -82,7 +82,7 @@ The format: `<type>(<scope>): <subject>`, with types `feat`, `fix`, `docs`, `sty
 | Review routing or CI scope depends on the type | `refactor` can skip the docs check; `feat` cannot |
 | A large team commits to one trunk | A consistent vocabulary scales; free-form does not |
 
-**It does not earn its keep when:** the repository is small, releases are not derived from the log, and the only consumer of the `type` field is the author. Then the prefix is noise that adds nothing to the why. Use it anyway if the repository already does â€” consistency with the codebase is worth more than your preference (`RULEBOOK/ENGINEERING-PHILOSOPHY.md` Â§2.9).
+**It does not earn its keep when:** the repository is small, releases are not derived from the log, and the only consumer of the `type` field is the author. Then the prefix is noise that adds nothing to the why. Use it anyway if the repository already does — consistency with the codebase is worth more than your preference (`RULEBOOK/ENGINEERING-PHILOSOPHY.md` §2.9).
 
 **Never** let the type become the message. `fix: fix` and `chore: update` are the same defect as `wip`: the reason is missing.
 
@@ -104,11 +104,11 @@ A mergeable commit is complete and green. The following are not mergeable:
 
 | Never | Because |
 |---|---|
-| **Secrets** â€” keys, tokens, passwords, certificates, a real `.env` | History is public to anyone with the repo or a fork. Rotate first, then scrub (`RULEBOOK/SECURITY.md` Â§7) |
-| **Generated artifacts** â€” build output, `node_modules/`, `dist/`, `.next/` | They bloat every clone and are never what the diff is about |
-| **Editor and OS files** â€” `.DS_Store`, `.idea/`, `*.swp` | Noise |
+| **Secrets** — keys, tokens, passwords, certificates, a real `.env` | History is public to anyone with the repo or a fork. Rotate first, then scrub (`RULEBOOK/SECURITY.md` §7) |
+| **Generated artifacts** — build output, `node_modules/`, `dist/`, `.next/` | They bloat every clone and are never what the diff is about |
+| **Editor and OS files** — `.DS_Store`, `.idea/`, `*.swp` | Noise |
 | **Large binaries without a stated reason** | Clone-time cost, and the history grows forever |
-| **Credential-bearing test fixtures** with real values | Same as secrets â€” the fixture gets copied to a mock |
+| **Credential-bearing test fixtures** with real values | Same as secrets — the fixture gets copied to a mock |
 | **Commented-out code** | The history already has it; `git log -S` finds it |
 | **Unrelated formatting churn** | It drowns the change in whitespace and makes `blame` useless |
 
@@ -120,7 +120,7 @@ A mergeable commit is complete and green. The following are not mergeable:
 
 Both tools depend on exactly one property: **each commit changes one thing.**
 
-**`git bisect`** relies on every commit being individually good or bad. It does a binary search over the range, checking out each midpoint and asking whether the bug is present. The answer is only meaningful if a commit is one change â€” otherwise the first commit you land on contains a migration *and* a dependency bump *and* a UI change, and "the bug is present" tells you nothing about which.
+**`git bisect`** relies on every commit being individually good or bad. It does a binary search over the range, checking out each midpoint and asking whether the bug is present. The answer is only meaningful if a commit is one change — otherwise the first commit you land on contains a migration *and* a dependency bump *and* a UI change, and "the bug is present" tells you nothing about which.
 
 ```console
 $ git bisect start
@@ -129,7 +129,7 @@ $ git bisect good v1.2.0
 $ git bisect run ./test-should-not-be-broken.sh
 ```
 
-`git bisect run` takes a script and automates the whole search. It is the definitive tool for "this recently broke" (`RULEBOOK/PROBLEM-SOLVING.md` Â§4) â€” *provided* the history it searches is clean.
+`git bisect run` takes a script and automates the whole search. It is the definitive tool for "this recently broke" (`RULEBOOK/PROBLEM-SOLVING.md` §4) — *provided* the history it searches is clean.
 
 **`git revert`** reverts one commit's change. On an atomic commit, that is exact. On a commit that does three things, reverting it reverts all three, and the two you wanted to keep must be re-applied by hand.
 
@@ -198,18 +198,18 @@ Patch release. Addresses CVE-2026-XXXXX in the connection parser; no API
 change. No code change required, verified by the passing integration suite.
 ```
 
-Note what each one does: names the problem, names the rejected alternative, states the consequence, and links to where the full discussion lives. Three sentences. The diff is still required reading â€” the message is what the diff cannot say.
+Note what each one does: names the problem, names the rejected alternative, states the consequence, and links to where the full discussion lives. Three sentences. The diff is still required reading — the message is what the diff cannot say.
 
 ## 9. The commit-time checklist
 
 ```markdown
-- [ ] One logical change â€” describable in one sentence without "and"
+- [ ] One logical change — describable in one sentence without "and"
 - [ ] It builds and the relevant tests pass at this commit (`git stash` the rest)
 - [ ] No secret, no generated artifact, no commented-out code, no debug logging
 - [ ] No unrelated formatting or file touched
 - [ ] Subject: imperative, under ~72 characters, no trailing period
 - [ ] Body: why, the rejected alternative, the non-obvious consequence
-- [ ] `git show --stat` read back â€” does the file list match the intent?
+- [ ] `git show --stat` read back — does the file list match the intent?
 ```
 
 `git show --stat` is the cheapest review available: the file list should match the sentence you just wrote in the subject. When it does not, the commit is not what you think it is.
@@ -223,17 +223,17 @@ Note what each one does: names the problem, names the rejected alternative, stat
 | `references/branching-strategies.md` | Which branch this commit lands on, and how long it lives |
 | `references/tags-and-releases.md` | Where Conventional Commits drives versioning and changelogs |
 | `references/remotes-and-collaboration.md` | The PR as the unit of review |
-| `RULEBOOK/SECURITY.md` Â§7 | Secrets: no secrets in source control; rotate first, then scrub |
-| `RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md` Â§6, Â§8 | Reviewable increments; preparing a diff so review is cheap |
-| `RULEBOOK/CODE-QUALITY.md` Â§4 | What the code in the commit must look like |
+| `RULEBOOK/SECURITY.md` §7 | Secrets: no secrets in source control; rotate first, then scrub |
+| `RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md` §6, §8 | Reviewable increments; preparing a diff so review is cheap |
+| `RULEBOOK/CODE-QUALITY.md` §4 | What the code in the commit must look like |
 
 ## Failure modes
 
-- **A subject that restates the diff** â€” "update files", "fix".
+- **A subject that restates the diff** — "update files", "fix".
 - **Three changes in one commit**, none revertible alone.
 - **A commit that does not build**, which poisons `bisect` for everyone afterwards.
 - **WIP reaching a mergeable branch.**
-- **A secret committed** â€” and then only scrubbed, without rotation.
+- **A secret committed** — and then only scrubbed, without rotation.
 - **Commented-out code** left "in case it is needed"; `git log -S` would have found it.
 - **A `.gitignore` entry added after** the file was already committed.
 - **The Conventional Commit type as the entire message.**

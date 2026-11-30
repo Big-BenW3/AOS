@@ -173,7 +173,7 @@ Do not load the whole set to bump a replica count in a file with established con
 | Terraform | https://developer.hashicorp.com/terraform/docs |
 | PostgreSQL | https://www.postgresql.org/docs/ |
 
-**Version discipline.** Container runtimes, orchestration platforms, and CI products change default behaviour between minor versions — build cache semantics, `HEALTHCHECK` inheritance, action deprecations, and engine defaults. Every name in this reference set is stable in a current release, but **verify against the installed version before relying on a default** (`RULEBOOK/CORE.md` §6.2).
+**Version discipline.** Container runtimes, orchestration platforms, and CI products change default behaviour between minor versions — build cache semantics, `HEALTHCHECK` inheritance, action deprecations, and engine defaults. Every name in this reference set is stable in a current release, but **verify against the installed version before relying on a default** (`RULEBOOK/CORE.md` §6, non-negotiable 2).
 
 ## 13. Review checklist
 

@@ -36,7 +36,7 @@ Do not load it for a one-line copy change in a file with established conventions
 3. **Push work to the server by default.** A Client Component is a boundary you crossed for a reason, not the default (`references/nextjs.md` §2).
 4. **Measure before optimising, and record what you measured.** An unmeasured optimisation is a guess with a comment (`references/performance.md` §1).
 5. **The client is never a security boundary.** Nothing sensitive is decided, hidden, or validated on the client (`references/frontend-security.md` §1, `RULEBOOK/SECURITY.md` §3.1).
-6. **Answer the four ownership questions before creating state** — who owns it, why does it change, how does it change, what does it affect — and never name an API from a previous project's version, because React and Next.js renamed public surfaces across their last majors (`references/state-management.md` §1, `RULEBOOK/CORE.md` §6.2).
+6. **Answer the four ownership questions before creating state** — who owns it, why does it change, how does it change, what does it affect — and never name an API from a previous project's version, because React and Next.js renamed public surfaces across their last majors (`references/state-management.md` §1, `RULEBOOK/CORE.md` §6, non-negotiable 2).
 
 ## 4. Domain-specific technical requirements
 
@@ -195,7 +195,7 @@ Where this skill and `RULEBOOK/SECURITY.md` appear to conflict, **SECURITY holds
 | `RULEBOOK/CODE-QUALITY.md` | The enforcement layer; §7 routes language questions out of this skill |
 | `RULEBOOK/SECURITY.md` | §3.1 client visibility is never authorization; §4 validation; §5 injection; §13 supply chain |
 | `RULEBOOK/ENGINEERING-PHILOSOPHY.md` | §2.11 performance awareness; §3 anti-overengineering — most frontend bloat is a framework feature used without a requirement |
-| `RULEBOOK/CORE.md`, `RULEBOOK/DELIVERY-STANDARDS.md` | §6.2 never invent an API or version behaviour — verify the installed React and Next.js versions; §4 visual proof, §5 technical evidence |
+| `RULEBOOK/CORE.md`, `RULEBOOK/DELIVERY-STANDARDS.md` | §6, non-negotiable 2 never invent an API or version behaviour — verify the installed React and Next.js versions; §4 visual proof, §5 technical evidence |
 | `skills/typescript-engineering/`, `skills/javascript-engineering/` | Own the language. This skill assumes them and never restates their rules. |
 | `skills/design/` | Design defines intent; this skill implements it. Where they conflict, design governs the *what* and this skill governs the *how*. |
 | `skills/animations/` | Owns motion mechanism selection; this skill owns where motion hooks into React's lifecycle |

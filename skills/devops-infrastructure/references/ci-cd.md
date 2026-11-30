@@ -52,7 +52,7 @@ A required check that does not assert anything is worse than no check: it looks 
 | **Infra plan/diff** | Exactly what the change will do to each environment (`core.md` §5) | Be a diff nobody reads |
 | **Image scan** | The built image has no known vulnerability and no secret layer | Be skipped when the cache is warm |
 
-**Never weaken a check to obtain a green pipeline** (`RULEBOOK/CORE.md` §6.8; `skills/product-engineering/references/engineering-quality-review.md` principle 10). Disabling a test, widening a lint ignore, or relaxing an assertion to make the build pass is a defect with evidence attached.
+**Never weaken a check to obtain a green pipeline** (`RULEBOOK/CORE.md` §6, non-negotiable 8; `skills/product-engineering/references/engineering-quality-review.md` principle 10). Disabling a test, widening a lint ignore, or relaxing an assertion to make the build pass is a defect with evidence attached.
 
 ## 3. The merge gate
 

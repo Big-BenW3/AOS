@@ -6,7 +6,7 @@ The design rule of this reference:
 
 This is not resilience bolted onto a happy path. It is the architecture. A phone is in a lift, a basement, a train, and a foreign country far more often than it is on a fast Wi-Fi network, and the OS will kill the process while a request is in flight. An app that shows a spinner and an error when the network is gone is broken, not unlucky.
 
-Cross-reference `skills/frontend/references/state-management.md` Â§3.1 â€” server state is not app state â€” because an offline cache is exactly where that confusion becomes expensive.
+Cross-reference `skills/frontend/references/state-management.md` §3.1 — server state is not app state — because an offline cache is exactly where that confusion becomes expensive.
 
 ## 1. The design rule, made concrete
 
@@ -58,7 +58,7 @@ The local store is a real store, not a mirror. It holds the entities the app wor
 
 Two rules that are not negotiable:
 
-- **Never store credentials in AsyncStorage or MMKV.** They are plaintext files on a shared device. Tokens belong in Keychain/Keystore (`native-capabilities.md` Â§5).
+- **Never store credentials in AsyncStorage or MMKV.** They are plaintext files on a shared device. Tokens belong in Keychain/Keystore (`native-capabilities.md` §5).
 - **A key-value store is not a database.** If you are serialising a JSON array to a key and rewriting the whole array to change one item, you have built a write-amplifying store that will not survive a schema change. Use SQLite when the data has shape.
 
 ```ts
@@ -92,7 +92,7 @@ The question every sync algorithm answers is: **when two devices changed the sam
 | **Version vectors** | Per-replica counters that encode causality, so concurrent edits are *detected* rather than guessed | Concurrent offline edits on the same record are expected | Complex to implement and to reason about; usually overkill |
 | **CRDTs** (`Yjs`, `Automerge`) | Data structures that merge deterministically without a central order | Genuinely collaborative concurrent editing | Significant complexity; only warranted when the conflict rate is real |
 
-**Be honest about the requirement.** A field-notes app where one engineer owns one record needs LWW plus a visible sync log. A collaborative document editor needs a CRDT. Do not add a CRDT to the first because the third uses one (`RULEBOOK/ENGINEERING-PHILOSOPHY.md` Â§2.4, Â§3).
+**Be honest about the requirement.** A field-notes app where one engineer owns one record needs LWW plus a visible sync log. A collaborative document editor needs a CRDT. Do not add a CRDT to the first because the third uses one (`RULEBOOK/ENGINEERING-PHILOSOPHY.md` §2.4, §3).
 
 ```ts
 // Optimistic concurrency: the client states the version it edited from.
@@ -185,7 +185,7 @@ async function markComplete(job: Job) {
 
 - **Keep the previous value, not a default.** Rollback restores what was there.
 - **A failed write is not a failed action.** The user's intent is captured locally; the banner says so.
-- **Never let an optimistic value become the source of truth** before the server acknowledges it â€” that is how the local store diverges permanently.
+- **Never let an optimistic value become the source of truth** before the server acknowledges it — that is how the local store diverges permanently.
 
 ## 7. Connectivity detection and its unreliability
 
@@ -220,7 +220,7 @@ Offline behaviour is tested, or it does not exist.
 | **Process death mid-drain** | A kill during sync does not lose a queued entry or double-send it |
 | **Storage-full / migration** | A schema change on a populated database migrates forward without loss |
 
-Testing hooks are legitimate and recommended: a network-condition simulator (airplane mode, a throttled profile, a proxy that fails every Nth request) plus a seeded local database. Assert through the user-visible outcome â€” the screen renders, the banner appears, the row appears once â€” not through internal store calls (`skills/testing/references/unit-testing.md`).
+Testing hooks are legitimate and recommended: a network-condition simulator (airplane mode, a throttled profile, a proxy that fails every Nth request) plus a seeded local database. Assert through the user-visible outcome — the screen renders, the banner appears, the row appears once — not through internal store calls (`skills/testing/references/unit-testing.md`).
 
 ## 9. Failure modes
 

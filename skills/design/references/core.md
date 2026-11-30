@@ -126,7 +126,7 @@ A screenshot must carry what it proves, how the state was reached, and a descrip
 | web.dev — Core Web Vitals | https://web.dev/articles/vitals |
 | MDN — responsive images (`srcset`, `sizes`) | https://developer.mozilla.org/en-US/docs/Web/HTML/Responsive_images |
 
-**Version discipline.** Verify the installed version before relying on a design-adjacent API — Tailwind major versions have renamed arbitrary-value syntax and container-query utilities, and browser support for container queries and `:has()` is now broad but not universal (`RULEBOOK/CORE.md` §6.2).
+**Version discipline.** Verify the installed version before relying on a design-adjacent API — Tailwind major versions have renamed arbitrary-value syntax and container-query utilities, and browser support for container queries and `:has()` is now broad but not universal (`RULEBOOK/CORE.md` §6, non-negotiable 2).
 
 ## 10. Review checklist
 

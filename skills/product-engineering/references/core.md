@@ -120,5 +120,5 @@ Private notes that never become one of those four are still useful — but they 
 - **A problem statement that names a solution**, defended through every subsequent stage.
 - **An activity that produced no statement, decision, question, or evidence.**
 - **Acceptance conditions that cannot fail**, and therefore cannot be tested.
-- **A Level 3 scope change made silently** — the single most expensive failure in this skill (`RULEBOOK/CORE.md` §6.4).
+- **A Level 3 scope change made silently** — the single most expensive failure in this skill (`RULEBOOK/CORE.md` §6, non-negotiable 4).
 - **Reading the PRD for the first time at Stage 6.**

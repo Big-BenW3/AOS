@@ -18,8 +18,8 @@ Automatic merge failed; fix conflicts and then commit the result.
 Three facts that follow:
 
 1. **A conflict is a region, not a file.** Ten files changed and one file conflicts; the other nine are already merged and staged.
-2. **The conflict is between two *changes*, not two files.** The merge base â€” `git merge-base` â€” is the third party in the room. Both sides' changes are measured against it.
-3. **A clean merge is not a correct merge.** Git merging cleanly means only that the edits did not overlap textually. Semantically conflicting changes merge without complaint (see Â§5).
+2. **The conflict is between two *changes*, not two files.** The merge base — `git merge-base` — is the third party in the room. Both sides' changes are measured against it.
+3. **A clean merge is not a correct merge.** Git merging cleanly means only that the edits did not overlap textually. Semantically conflicting changes merge without complaint (see §5).
 
 ## 2. Reading a conflict marker
 
@@ -33,10 +33,10 @@ Three facts that follow:
 
 | Marker | Meaning |
 |---|---|
-| `<<<<<<< HEAD` | Start of the conflict. What follows is **ours** â€” the current branch (`HEAD`) |
+| `<<<<<<< HEAD` | Start of the conflict. What follows is **ours** — the current branch (`HEAD`) |
 | `=======` | Separator |
-| `>>>>>>> <label>` | **Theirs** â€” the branch being merged in |
-| `\|\|\|\|\|\|\| base` | (with `merge.conflictStyle=diff3`) The **merge base** version â€” what both sides started from |
+| `>>>>>>> <label>` | **Theirs** — the branch being merged in |
+| `\|\|\|\|\|\|\| base` | (with `merge.conflictStyle=diff3`) The **merge base** version — what both sides started from |
 
 **Set `merge.conflictStyle` to `diff3`.** It shows the common ancestor, which is the only way to answer the question properly. Without it you see two competing answers and must guess what the original was.
 
@@ -62,7 +62,7 @@ Now the question is answerable: the base said `user.name`, ours generalised to `
 
 | Option | Command | Use when |
 |---|---|---|
-| **Take the whole file from one side** | `git checkout --ours <path>` / `--theirs <path>` | One side's version is unambiguously correct for the whole file. Rare, and it is a decision â€” test it |
+| **Take the whole file from one side** | `git checkout --ours <path>` / `--theirs <path>` | One side's version is unambiguously correct for the whole file. Rare, and it is a decision — test it |
 | **Take a hunk from one side** | `git checkout --ours` / `--theirs` after `git add`/`git reset --patch` | Part of the file is a clean conflict, part is not |
 | **Edit by hand and write a new resolution** | Edit the file, remove markers, `git add` | The common case, and the correct one when both changes carry information |
 | **Abort entirely** | `git merge --abort` / `git rebase --abort` | You need to stop and think, or gather information |
@@ -78,10 +78,10 @@ $ git ls-files -u                  # the raw three stages: 1=base, 2=ours, 3=the
 ```
 
 1. **Read both sides' changes**, then read the base. Understand what each side *intended*, not what it typed.
-2. **Write the resolution.** Usually it is neither side verbatim. If it is one side verbatim, check whether the other side's change is now lost â€” and if so, whether that was intended.
+2. **Write the resolution.** Usually it is neither side verbatim. If it is one side verbatim, check whether the other side's change is now lost — and if so, whether that was intended.
 3. **Remove every marker.** `git diff --check` finds leftover conflict markers and whitespace errors. Run it. A marker left in a source file is a syntax error.
-4. **`git add` the file** â€” resolving marks the file resolved in the index.
-5. **Build and test before doing anything else.** See Â§6.
+4. **`git add` the file** — resolving marks the file resolved in the index.
+5. **Build and test before doing anything else.** See §6.
 
 ```console
 $ git diff --check                # catch leftover conflict markers
@@ -112,7 +112,7 @@ The most dangerous category, because git reports success.
 | **Config and schema drift** | Both sides add an env var or a column with the same name and different meanings | Nothing in git. Requires reading both changes |
 | **Ordering** | Both sides add a case to a switch, or a route, and the resulting order is wrong | Tests, and reading |
 
-**The rule:** `git merge` reporting success means the *text* combined. It never means the *behaviour* combined. `RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md` Â§7 â€” regression check â€” is the only thing that catches these, and it is not optional.
+**The rule:** `git merge` reporting success means the *text* combined. It never means the *behaviour* combined. `RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md` §7 — regression check — is the only thing that catches these, and it is not optional.
 
 ```console
 $ git merge --no-commit --no-ff    # inspect the merge before committing it
@@ -123,7 +123,7 @@ $ git merge --abort                # escape, if what you read is wrong
 
 ## 6. `git rerere`
 
-`rerere` â€” *reuse recorded resolution* â€” records how you resolved a conflict so a repeat resolves itself.
+`rerere` — *reuse recorded resolution* — records how you resolved a conflict so a repeat resolves itself.
 
 ```console
 $ git config --global rerere.enabled true
@@ -164,7 +164,7 @@ $ git rebase --exec "npm test" main     # abort on the first broken commit
 ```
 
 - **`git diff --check` for leftover markers.** A conflict marker is a syntax error. A single `<<<<<<<` in a source file will be caught by the build, but not always in a comment or a string.
-- **The full suite, not the affected test.** A conflict resolves a region both sides touched, and the region's callers are exactly what a merge can break (`RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md` Â§7).
+- **The full suite, not the affected test.** A conflict resolves a region both sides touched, and the region's callers are exactly what a merge can break (`RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md` §7).
 
 The order is fixed: **resolve, build, test, then commit, then review.**
 
@@ -180,13 +180,13 @@ $ git rebase --abort
 **Use it when:**
 
 - The conflict involves a change you do not understand.
-- The correct resolution needs information you do not have â€” a decision, a spec, a colleague.
+- The correct resolution needs information you do not have — a decision, a spec, a colleague.
 - You are resolving by picking a side and hoping.
 - The same conflict keeps resolving differently.
 
 **Aborting is not failure.** A merge you abandon and re-approach with the information is progress. A merge you resolve by guessing produces a merge commit that looks authoritative and is wrong.
 
-Before aborting a rebase, note: `--abort` restores the pre-rebase state, including the original branch and the original commit SHAs. Your `reflog` has both, but you do not need it â€” `--abort` is exact.
+Before aborting a rebase, note: `--abort` restores the pre-rebase state, including the original branch and the original commit SHAs. Your `reflog` has both, but you do not need it — `--abort` is exact.
 
 ## 9. The full sequence
 
@@ -208,19 +208,19 @@ Steps 1, 7, and 8 are the ones most often skipped, and each one catches a differ
 
 | Document | Relationship |
 |---|---|
-| `references/fundamentals.md` Â§5 | Which tree each resolution command touches |
-| `references/history-rewriting.md` Â§3 | Conflicts during a rebase, and the per-commit build obligation |
+| `references/fundamentals.md` §5 | Which tree each resolution command touches |
+| `references/history-rewriting.md` §3 | Conflicts during a rebase, and the per-commit build obligation |
 | `references/remotes-and-collaboration.md` | Conflicts during `pull` and PR merges; the merge strategy |
-| `RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md` Â§7 | The regression check that catches semantic conflicts |
-| `RULEBOOK/CODE-QUALITY.md` Â§4 | The quality standard the resolution is held to |
-| `RULEBOOK/COMMUNICATION.md` Â§3, Â§6 | Report a merge that changed behaviour; report a conflict you could not resolve |
+| `RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md` §7 | The regression check that catches semantic conflicts |
+| `RULEBOOK/CODE-QUALITY.md` §4 | The quality standard the resolution is held to |
+| `RULEBOOK/COMMUNICATION.md` §3, §6 | Report a merge that changed behaviour; report a conflict you could not resolve |
 
 ## Failure modes
 
 - **Resolving by picking a side** without reading the base and both intents.
-- **A conflict marker left in the file** â€” a build error, or worse, inside a string.
+- **A conflict marker left in the file** — a build error, or worse, inside a string.
 - **Committing the resolution before building and testing it.**
-- **Treating a clean merge as a correct merge** â€” semantic conflicts are invisible to git.
+- **Treating a clean merge as a correct merge** — semantic conflicts are invisible to git.
 - **Skimming `git status`** past a delete/modify resolution.
 - **`merge.conflictStyle` left at the default**, so the base is invisible.
 - **Resolving a rebase's final commit** while breaking an intermediate one.

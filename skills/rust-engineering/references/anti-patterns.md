@@ -307,5 +307,5 @@ The review-grade list. Each entry is a defect you can name in a diff without rea
 - **Returning a reference to a temporary, "fixed" with `Box::leak`.** A memory-safety defect dressed up as a lifetime fix.
 - **`Deref` implemented to borrow methods from another type.** Smuggles in an implicit upcast and hides the real type boundary.
 - **`Box<dyn Error>` by value in a hot error path.** A typed enum is stack-resident and branchable.
-- **A quoted speedup figure with no measurement on this workload.** A fabricated verification, which `RULEBOOK/CORE.md` §6.1 forbids.
+- **A quoted speedup figure with no measurement on this workload.** A fabricated verification, which `RULEBOOK/CORE.md` §6, non-negotiable 1 forbids.
 - **A `match` collapsed to `unwrap` to shorten a file.** Correctness traded for line count.

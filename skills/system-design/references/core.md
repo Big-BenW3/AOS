@@ -1,4 +1,4 @@
-# System Design â€” The Core Discipline
+# System Design — The Core Discipline
 
 System design decides how a system is structured: which components exist, what each is responsible for, what it must not know about the others, where state lives, and what happens when each part fails.
 
@@ -32,17 +32,17 @@ graph LR
     D --> E[5. Record the decisions]
 ```
 
-**1. Identify entities and boundaries.** What are the domain objects? What operations do they support? Which operations must be atomic together? Where does change get contained â€” around data access, around an external integration, around pure business rules? Name each candidate component with one sentence of responsibility. If you need "and", split it.
+**1. Identify entities and boundaries.** What are the domain objects? What operations do they support? Which operations must be atomic together? Where does change get contained — around data access, around an external integration, around pure business rules? Name each candidate component with one sentence of responsibility. If you need "and", split it.
 
-**2. Define failure behaviour.** For each external dependency and each boundary: what happens when it is slow, wrong, or absent? `RULEBOOK/ENGINEERING-PHILOSOPHY.md` Â§2.2 is absolute: if you cannot state it, you have not designed it.
+**2. Define failure behaviour.** For each external dependency and each boundary: what happens when it is slow, wrong, or absent? `RULEBOOK/ENGINEERING-PHILOSOPHY.md` §2.2 is absolute: if you cannot state it, you have not designed it.
 
 **3. Choose the data model.** Data structures outlive code. Entities, invariants, and the operations that must be atomic together. The store follows the model, not the other way around (`skills/database-engineering/references/schema-design.md` is the authority for the schema itself).
 
 **4. Decide where state lives.** What is the source of truth? What is a projection, a cache, or a derived view? What is the consistency requirement of each read? `database-design.md` covers this in depth.
 
-**5. Record the decisions.** Every significant choice, with the rejected alternatives and the trade-offs accepted, per `RULEBOOK/DECISION-MAKING.md` Â§5.
+**5. Record the decisions.** Every significant choice, with the rejected alternatives and the trade-offs accepted, per `RULEBOOK/DECISION-MAKING.md` §5.
 
-Steps 1â€“4 are the design. Step 5 is what makes the design reviewable later, and it is the step most often skipped.
+Steps 1”“4 are the design. Step 5 is what makes the design reviewable later, and it is the step most often skipped.
 
 ## 3. The data-flow-first rule
 
@@ -58,36 +58,36 @@ Write this down before choosing any component:
 | What consistency does each read need? | Whether eventual consistency is acceptable, and what the user sees |
 | What must be atomic together? | Transaction boundaries and the outbox requirement |
 | What happens when a dependency fails? | Timeouts, retries, idempotency, backpressure, and the user-visible behaviour |
-| Who operates it, and what gets paged? | Operational cost â€” the part that never goes away |
+| Who operates it, and what gets paged? | Operational cost — the part that never goes away |
 
 **An architecture diagram with a box you cannot fill with a requirement is a box to delete.** Run that test over the diagram before presenting it.
 
 ## 4. The outputs required
 
-`RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md` Â§6 lists what Stage 5 must produce. This is the concrete form.
+`RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md` §6 lists what Stage 5 must produce. This is the concrete form.
 
 | Output | What it looks like | Where it lives |
 |---|---|---|
 | **Component decomposition** | A list, each with a one-sentence responsibility, plus what it must not know | The design doc |
 | **Data model** | Entities, invariants, atomicity requirements | `skills/database-engineering/references/schema-design.md` |
 | **Failure behaviour** | Per dependency: timeout, retry policy, idempotency, user-visible result | The design doc |
-| **Security boundaries** | What is trusted at each layer, where authorization is decided | The design doc, `RULEBOOK/SECURITY.md` Â§3 |
+| **Security boundaries** | What is trusted at each layer, where authorization is decided | The design doc, `RULEBOOK/SECURITY.md` §3 |
 | **Decision records** | Options, criteria, trade-offs, reversal cost | `docs/decisions/` or the handoff |
 | **Diagrams** | Component, sequence, and state diagrams for anything non-obvious | The design doc, each with an explanation |
 
-The completion criterion is the one people find uncomfortable: **an experienced engineer could read the design and disagree *specifically* â€” pointing at a boundary or a trade-off â€” rather than only saying "looks fine."** If the only possible feedback is approval, the design is too vague to build on.
+The completion criterion is the one people find uncomfortable: **an experienced engineer could read the design and disagree *specifically* — pointing at a boundary or a trade-off — rather than only saying "looks fine."** If the only possible feedback is approval, the design is too vague to build on.
 
 ## 5. The diagram obligation
 
 > **An architecture nobody can picture is an architecture nobody can review.**
 
-This is `RULEBOOK/COMMUNICATION.md` Â§5, applied. Draw the structure, then explain the drawing.
+This is `RULEBOOK/COMMUNICATION.md` §5, applied. Draw the structure, then explain the drawing.
 
 **Every diagram carries:**
 
-- **What it represents** â€” which aspect of the system, and which question it answers.
-- **What each significant element is** â€” a component, a store, a boundary, an actor.
-- **Why the design makes sense** â€” the reasoning, not just the picture.
+- **What it represents** — which aspect of the system, and which question it answers.
+- **What each significant element is** — a component, a store, a boundary, an actor.
+- **Why the design makes sense** — the reasoning, not just the picture.
 
 The two shapes that do most of the work:
 
@@ -123,7 +123,7 @@ sequenceDiagram
     A-->>C: 201 / 200 (same body)
 ```
 
-*What this shows:* a retry is safe because the idempotency check and the insert share a transaction. **Why it makes sense:** the check outside the transaction would race, and two concurrent retries would each see "not found" and each insert â€” the duplicate the transaction prevents.
+*What this shows:* a retry is safe because the idempotency check and the insert share a transaction. **Why it makes sense:** the check outside the transaction would race, and two concurrent retries would each see "not found" and each insert — the duplicate the transaction prevents.
 
 **One idea per diagram.** A diagram showing boundaries, data flow, and failure modes in one picture shows none of them clearly.
 
@@ -145,19 +145,19 @@ The starting point for almost every system in this repository is:
 
 > **One deployable process, deliberately modular, with a relational database as the source of truth.**
 
-Everything else â€” a second process, a queue, a cache, a second database, a broker, a mesh, a shard â€” is added against a stated need, recorded, and reversible if possible. `modular-monoliths.md` explains why; `microservices.md` explains the exception.
+Everything else — a second process, a queue, a cache, a second database, a broker, a mesh, a shard — is added against a stated need, recorded, and reversible if possible. `modular-monoliths.md` explains why; `microservices.md` explains the exception.
 
 ## 8. Related documents
 
 | Document | Relationship |
 |---|---|
-| `RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md` Â§6 | The stage this skill executes, and its required outputs |
-| `RULEBOOK/ENGINEERING-PHILOSOPHY.md` Â§2â€“3 | Â§1 the governing principle; Â§3 the anti-overengineering rules â€” the source of every prohibition here |
-| `RULEBOOK/DECISION-MAKING.md` Â§2, Â§5 | Evaluation dimensions and the decision record |
-| `RULEBOOK/CORE.md` Â§4 | The authority levels; Â§4.2 makes architecture changes Level 3 |
-| `RULEBOOK/COMMUNICATION.md` Â§5 | The diagram obligation |
-| `RULEBOOK/SECURITY.md` | Boundaries, trust, and controls â€” overrides every preference here |
-| `skills/product-engineering/references/technology-selection.md` Â§5 | "Start from the actual data flow and operational needs" â€” the same rule, stated as a table |
+| `RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md` §6 | The stage this skill executes, and its required outputs |
+| `RULEBOOK/ENGINEERING-PHILOSOPHY.md` §2”“3 | §1 the governing principle; §3 the anti-overengineering rules — the source of every prohibition here |
+| `RULEBOOK/DECISION-MAKING.md` §2, §5 | Evaluation dimensions and the decision record |
+| `RULEBOOK/CORE.md` §4 | The authority levels; §4.2 makes architecture changes Level 3 |
+| `RULEBOOK/COMMUNICATION.md` §5 | The diagram obligation |
+| `RULEBOOK/SECURITY.md` | Boundaries, trust, and controls — overrides every preference here |
+| `skills/product-engineering/references/technology-selection.md` §5 | "Start from the actual data flow and operational needs" — the same rule, stated as a table |
 
 ## Failure modes
 
@@ -167,7 +167,7 @@ Everything else â€” a second process, a queue, a cache, a second database, 
 - **A diagram with no explanation**, or one that shows three ideas at once.
 - **A design presented as a conclusion** rather than as options with trade-offs.
 - **The default shape skipped** in favour of a fashionable one.
-- **A boundary that cannot be tested in isolation** â€” it is decorative.
+- **A boundary that cannot be tested in isolation** — it is decorative.
 - **Deciding the store before the data model.**
 - **A component whose responsibility needs the word "and".**
 - **No decision records**, so the reasoning exists only in a conversation that has scrolled away.

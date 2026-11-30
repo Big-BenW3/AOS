@@ -193,7 +193,7 @@ A local hook that duplicates a CI check is useful only for speed. A CI check tha
 | Document | Relationship |
 |---|---|
 | `RULEBOOK/SECURITY.md` §7 | A committed secret is rotated first; §13 dependencies and supply chain |
-| `RULEBOOK/CORE.md` §6.7 | Never add complexity without a stated reason — applies to hooks |
+| `RULEBOOK/CORE.md` §6, non-negotiable 7 | Never add complexity without a stated reason — applies to hooks |
 | `references/commit-hygiene.md` | What a `commit-msg` hook can encourage, and what it cannot enforce |
 | `references/tags-and-releases.md` §4 | Signing verified by `git tag -v`, not by a hook |
 | `references/conflict-resolution.md` §3 | `check-merge-conflict` catching a leftover marker |

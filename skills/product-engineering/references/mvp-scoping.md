@@ -40,7 +40,7 @@ Write down every assumption the product rests on, then rank them by *what it cos
 
 Rank on cost of late discovery, not on probability. A 10%-likely total loss outranks a 90%-likely inconvenience.
 
-**Then ask: what is the cheapest experiment that would change my mind?** The MVP is that experiment. Sometimes it is a spike with no UI at all. Sometimes it is one screen behind a manual step. Occasionally it is the whole product, because nothing smaller tests the assumption â€” in which case say so, and record it as a Level 2 decision with a stated timebox.
+**Then ask: what is the cheapest experiment that would change my mind?** The MVP is that experiment. Sometimes it is a spike with no UI at all. Sometimes it is one screen behind a manual step. Occasionally it is the whole product, because nothing smaller tests the assumption — in which case say so, and record it as a Level 2 decision with a stated timebox.
 
 ## 3. What the MVP must answer
 
@@ -52,7 +52,7 @@ Properties of a good sentence:
 
 - It names an **actor**.
 - It names a **matter of fact**, not a feature.
-- It has a **binary answer** â€” yes or no, or a number.
+- It has a **binary answer** — yes or no, or a number.
 - It does not contain the word "and".
 
 If the sentence contains "and", the MVP is testing two assumptions and cannot distinguish them. Split it, or pick the riskier one.
@@ -65,15 +65,15 @@ The most consequential structural decision in an MVP, and the one most often mad
 
 ```mermaid
 graph TB
-    subgraph Horizontal["Horizontal â€” nothing works until everything works"]
+    subgraph Horizontal["Horizontal — nothing works until everything works"]
         H1[Full schema] --> H2[Full API] --> H3[Full UI] --> H4[Usable]
     end
-    subgraph Vertical["Vertical â€” one path works end to end on day one"]
+    subgraph Vertical["Vertical — one path works end to end on day one"]
         V1[One screen] --> V2[One endpoint] --> V3[One table] --> V4[Usable path]
     end
 ```
 
-**Build a vertical slice.** One complete path â€” a screen, an endpoint, a table, a test â€” that a user can actually finish. Then the second path. Then the third.
+**Build a vertical slice.** One complete path — a screen, an endpoint, a table, a test — that a user can actually finish. Then the second path. Then the third.
 
 Horizontal layering feels productive because every day produces visible progress on a layer. It produces nothing runnable until the last day, which means:
 
@@ -82,7 +82,7 @@ Horizontal layering feels productive because every day produces visible progress
 - Integration defects surface all at once, at the end, with no time left.
 - There is no honest checkpoint before the deadline.
 
-A vertical slice is the only shape that lets you find out you are wrong while changing course is still cheap (`RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md` Â§4 â€” risk-first ordering is the same idea at plan level).
+A vertical slice is the only shape that lets you find out you are wrong while changing course is still cheap (`RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md` §4 — risk-first ordering is the same idea at plan level).
 
 ## 5. Walk through the critical path
 
@@ -94,14 +94,14 @@ Before writing the scope, walk the path the MVP must support, step by step, as t
 4. What does the user see **when it succeeds**, and when it fails?
 5. What is the **next thing** they do, and does the MVP support it?
 
-Every step that the MVP cannot support is a boundary, and a boundary must be designed â€” a disabled control with an explanation, a redirect, a message â€” not an absence. **The commonest MVP defect is a path that dead-ends silently** because the next step was excluded and nobody designed the edge.
+Every step that the MVP cannot support is a boundary, and a boundary must be designed — a disabled control with an explanation, a redirect, a message — not an absence. **The commonest MVP defect is a path that dead-ends silently** because the next step was excluded and nobody designed the edge.
 
 ## 6. The scope table
 
-The artifact. Three columns â€” in, out, later â€” and every row that is not "in" carries a reason. A row with no reason is not a decision, it is an omission waiting to be reported as a bug.
+The artifact. Three columns — in, out, later — and every row that is not "in" carries a reason. A row with no reason is not a decision, it is an omission waiting to be reported as a bug.
 
 ```markdown
-## Scope â€” Projects MVP
+## Scope — Projects MVP
 
 **The riskiest assumption this tests:** a user with no prior context can create a
 project, invite one teammate, and have that teammate see the project, in under
@@ -117,7 +117,7 @@ five minutes, without assistance.
 | Mobile layout at 390x844 | Stated constraint | Native app | Different project; Level 3 | Offline support | Needs a real sync requirement |
 | Pagination at 50 | Bounded by default (`RULEBOOK/CODE-QUALITY.md`) | Search | Not required while the count is small | Search, sort, filters | When the count makes it necessary |
 
-**Deferred decisions â€” recorded as open questions, not omissions**
+**Deferred decisions — recorded as open questions, not omissions**
 D1. Archive: soft-delete with restore, or hard delete? Blocking: yes.
 D2. Does an archived project disappear for members? Blocking: yes.
 D3. Invite to a non-existent email: allow pre-registration invite, or reject? Blocking: no.
@@ -135,32 +135,32 @@ The distinction is not size. It is whether the thing is **coherent**.
 
 | | MVP | Bad first version |
 |---|---|---|
-| **What it proves** | The stated assumption | Nothing â€” it is a shrunken full product |
+| **What it proves** | The stated assumption | Nothing — it is a shrunken full product |
 | **The user can** | Complete one real task | Start several and finish none |
 | **Empty / error states** | Designed | Missing, or a blank panel |
 | **What is excluded** | Stated, with reasons | Unstated, discovered by the user |
 | **If the assumption fails** | We learned it cheaply | We lost the work |
 | **Reviewable** | The Owner can tell what is and is not there | Nobody can tell |
 
-The single question that separates them: **can a user finish something real?** If the answer is no, it is not an MVP at all â€” it is an unfinished project at higher risk.
+The single question that separates them: **can a user finish something real?** If the answer is no, it is not an MVP at all — it is an unfinished project at higher risk.
 
 ## 8. Related documents
 
 | Document | Relationship |
 |---|---|
-| `RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md` Â§4 | Risk-first ordering â€” the same principle at plan level |
-| `RULEBOOK/ENGINEERING-PHILOSOPHY.md` Â§3 | The anti-overengineering rules; every exclusion row is that logic applied |
-| `RULEBOOK/CORE.md` Â§4.2 | Major scope change is Level 3 â€” applying to exclusions and inclusions |
-| `RULEBOOK/COMMUNICATION.md` Â§4 | Deferred decisions become open questions with owners |
+| `RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md` §4 | Risk-first ordering — the same principle at plan level |
+| `RULEBOOK/ENGINEERING-PHILOSOPHY.md` §3 | The anti-overengineering rules; every exclusion row is that logic applied |
+| `RULEBOOK/CORE.md` §4.2 | Major scope change is Level 3 — applying to exclusions and inclusions |
+| `RULEBOOK/COMMUNICATION.md` §4 | Deferred decisions become open questions with owners |
 | `references/product-thinking.md` | The smallest-useful-thing discipline and the value/effort frame |
 | `references/user-flows.md` | Walking the critical path that the vertical slice must support |
 | `references/technical-planning.md` | Turning the in-scope slice into ordered, verifiable steps |
-| `skills/product-engineering/references/technology-selection.md` Â§5 | Do not add infrastructure a smaller MVP does not need |
+| `skills/product-engineering/references/technology-selection.md` §5 | Do not add infrastructure a smaller MVP does not need |
 
 ## Failure modes
 
 - **An MVP scoped by schedule** rather than by the assumption it tests.
-- **A horizontal layer** â€” schema, then API, then UI, with nothing runnable until the end.
+- **A horizontal layer** — schema, then API, then UI, with nothing runnable until the end.
 - **The MVP tests three assumptions at once** and a failure tells you nothing.
 - **An assumption nobody named**, and therefore a scope nobody can defend.
 - **The riskiest assumption deferred to the end** because it is the hardest piece.
@@ -169,4 +169,4 @@ The single question that separates them: **can a user finish something real?** I
 - **A path that dead-ends** because the next step was excluded and the edge was not designed.
 - **No empty state**, on the one screen the user sees first.
 - **"We'll add the rest later"** with no `later` column and no owner.
-- **Generalising before the second real case** â€” roles, permissions, and abstractions added because the MVP "might grow".
+- **Generalising before the second real case** — roles, permissions, and abstractions added because the MVP "might grow".

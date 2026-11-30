@@ -27,7 +27,7 @@ Load this skill when the work involves any of:
 - A Node or Python service's process model (`references/typescript-backends.md`, `python-backends.md`).
 - Persistence and query shape — load `skills/database-engineering/` alongside this skill.
 
-Do not load the whole skill for a task that touches one of these: a validation change on one route is `references/validation.md` plus the relevant RULEBOOK documents, not nine further references (`RULEBOOK/CORE.md` §2.2). Do not load it for a one-line copy change in a handler that already follows the local convention — match the convention (`RULEBOOK/CODE-QUALITY.md` §2.9).
+Do not load the whole skill for a task that touches one of these: a validation change on one route is `references/validation.md` plus the relevant RULEBOOK documents, not nine further references (`RULEBOOK/CORE.md` §2.2). Do not load it for a one-line copy change in a handler that already follows the local convention — match the convention (`RULEBOOK/ENGINEERING-PHILOSOPHY.md` §2.9).
 
 ## 3. Engineering principles
 

@@ -4,7 +4,7 @@ Next.js is a platform, not a router bolted onto React. The App Router changes th
 
 Reference: https://nextjs.org/docs/app · https://nextjs.org/docs/app/getting-started/server-and-client-components · https://nextjs.org/docs/app/getting-started/caching-and-revalidating
 
-**Version discipline.** Next.js renamed and re-defaulted its caching APIs across 14, 15, and 16 — `fetch` caching defaults changed in 15, and `unstable_cache` / `use cache` / `cacheLife` / `cacheTag` appeared and moved after 15. Every API named here is real in a current release, but **read the installed version's docs before relying on a name** (`RULEBOOK/CORE.md` §6.2).
+**Version discipline.** Next.js renamed and re-defaulted its caching APIs across 14, 15, and 16 — `fetch` caching defaults changed in 15, and `unstable_cache` / `use cache` / `cacheLife` / `cacheTag` appeared and moved after 15. Every API named here is real in a current release, but **read the installed version's docs before relying on a name** (`RULEBOOK/CORE.md` §6, non-negotiable 2).
 
 ## 1. The App Router mental model
 
@@ -330,7 +330,7 @@ const inter = Inter({
 });
 ```
 
-Apply it as a variable on `<body className={inter.variable}>` and reference the variable in your type tokens (`skills/design/references/design-systems.md` §2.1). Two fonts is the system limit; a third is a decision to justify (`color-and-typography.md` §6.5).
+Apply it as a variable on `<body className={inter.variable}>` and reference the variable in your type tokens (`skills/design/references/design-systems.md` §2.1). Two fonts is the system limit; a third is a decision to justify (`color-and-typography.md` §6, non-negotiable 5).
 
 ## 8. Middleware
 

@@ -44,7 +44,7 @@ Do not load it for an implementation task inside an existing, validated architec
 5. **Consistency is a design decision, stated per operation**, not inherited from the datastore's default (`references/distributed-systems.md`).
 6. **Every architecture change is Level 3.** It requires the Owner's explicit approval before execution, presented as options with trade-offs (`RULEBOOK/CORE.md` §4.2, `RULEBOOK/DECISION-MAKING.md`).
 7. **Data flow first, infrastructure second.** Start from the actual data flow and the operational needs; only then decide what infrastructure exists. A diagram box you cannot fill with a requirement is a box to delete (`references/core.md` §3).
-8. **The design output is a contract, not a sketch** — component decomposition, data model, failure behaviour, security boundaries, decision record, and diagrams (`RULEBOOK/SOFTWARE-DEVELOPMENT-LIFEICYCLE.md` Stage 5, `references/core.md` §4).
+8. **The design output is a contract, not a sketch** — component decomposition, data model, failure behaviour, security boundaries, decision record, and diagrams (`RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md` Stage 5, `references/core.md` §4).
 
 ## 4. Domain-specific technical requirements
 
@@ -90,7 +90,7 @@ Then the mechanism decisions — queue vs direct call, cache policy, read replic
 ## 7. Recommended implementation patterns
 
 - **The five-step design process, in order** (`references/core.md` §2): identify entities and boundaries; define failure behaviour; choose the data model; decide where state lives; record the decisions. Skipping forward is the most expensive mistake at Stage 5, because every later step inherits an earlier error.
-- **The Stage 5 design output, every time**, containing: component decomposition with responsibilities and justifications; the data model and ownership map; defined failure behaviour per dependency; security and trust boundaries; a decision record with the options considered; and diagrams (`RULEBOOK/SOFTWARE-DEVELOPMENT-LIFEICYCLE.md` Stage 5, `references/core.md` §4).
+- **The Stage 5 design output, every time**, containing: component decomposition with responsibilities and justifications; the data model and ownership map; defined failure behaviour per dependency; security and trust boundaries; a decision record with the options considered; and diagrams (`RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md` Stage 5, `references/core.md` §4).
 - **A diagram that is explained.** Per `RULEBOOK/COMMUNICATION.md` §5, use Mermaid for structural and behavioural diagrams, keep one idea per diagram, and never hand over an unexplained diagram — state what each element is and why the design makes sense.
 - **A latency and capacity budget** stated per critical path, with the measurement that will show it being exceeded.
 - **Failure modes enumerated, not feared**: per dependency, what happens when it is slow, wrong, or absent, and what the user sees (`RULEBOOK/ENGINEERING-PHILOSOPHY.md` §2.2, §2.10).
@@ -185,7 +185,7 @@ The reasoning, the failure behaviour, and the trade-off analysis belong in the d
 | Skill | Relationship |
 |---|---|
 | `RULEBOOK/CORE.md` | §4.2 the Level 3 gate for every architecture change; §3.2 an existing architecture is validated, not replaced |
-| `RULEBOOK/SOFTWARE-DEVELOPMENT-LIFEICYCLE.md` | Stage 5 — where this skill's output is produced and what it must contain |
+| `RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md` | Stage 5 — where this skill's output is produced and what it must contain |
 | `RULEBOOK/COMMUNICATION.md` | §5 the diagram and explanation obligation; §4 the structured decision presentation |
 | `RULEBOOK/DECISION-MAKING.md` | §5 decision records; §4 the authority levels |
 | `RULEBOOK/ENGINEERING-PHILOSOPHY.md` | §2.8 boundaries, §2.10 reliability, §3 anti-overengineering, §2.12 reversibility |

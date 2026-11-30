@@ -362,7 +362,7 @@ Three rules for concurrent features:
 
 ## 12. React 19-era primitives — version-dependent
 
-React 19 changed several public surfaces. Treat every item here as requiring verification against the installed version (`RULEBOOK/CORE.md` §6.2):
+React 19 changed several public surfaces. Treat every item here as requiring verification against the installed version (`RULEBOOK/CORE.md` §6, non-negotiable 2):
 
 | Feature | Status |
 |---|---|

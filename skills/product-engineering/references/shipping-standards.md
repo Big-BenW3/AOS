@@ -16,7 +16,7 @@ Three clauses, all required (`RULEBOOK/DELIVERY-STANDARDS.md` §1):
 
 "I believe it works" satisfies none of the three. So does "the tests I wrote pass" without stating what they covered and what they did not.
 
-The bar scales with consequence and **never reaches zero** (`RULEBOOK/CORE.md` §6.5):
+The bar scales with consequence and **never reaches zero** (`RULEBOOK/CORE.md` §6, non-negotiable 5):
 
 | Change | Minimum verification |
 |---|---|

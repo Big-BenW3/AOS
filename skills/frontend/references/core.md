@@ -54,7 +54,7 @@ Do not load it for a one-line copy change in a file with established conventions
 | `RULEBOOK/ENGINEERING-PHILOSOPHY.md` | §2.11 performance awareness, §3 anti-overengineering. Most frontend bloat is a framework feature used without a requirement: a global store for two components, a server action for a local toggle, `useMemo` on a value that costs nothing to compute. |
 | `RULEBOOK/SECURITY.md` | §3.1 frontend visibility is never authorization; §4 validation at boundaries; §5 output encoding and injection; §13 supply chain. `frontend-security.md` is the client-side implementation layer and cites these sections repeatedly. |
 | `RULEBOOK/DELIVERY-STANDARDS.md` | §4 visual proof. Interface work is not delivered without captured, reproducible evidence at the profiles `skills/testing/references/playwright.md` defines. |
-| `RULEBOOK/CORE.md` | §6.2 never invent an API or version behaviour. Next.js and React APIs change names across majors; verify against the installed version, not from memory. |
+| `RULEBOOK/CORE.md` | §6, non-negotiable 2 never invent an API or version behaviour. Next.js and React APIs change names across majors; verify against the installed version, not from memory. |
 
 ## 6. Relationships to other skills
 
@@ -108,7 +108,7 @@ Do not load it for a one-line copy change in a file with established conventions
 | Tailwind CSS | https://tailwindcss.com/docs |
 | Radix UI primitives | https://www.radix-ui.com/primitives/docs/overview/why |
 
-**Version discipline.** React 19 and Next.js 15/16 changed several public APIs — `use` as a hook, ref-as-prop, ref cleanup functions, Context as a provider, and Next's explicit caching model. Every API named in this reference set is stable in a current release, but **verify the installed version before relying on a name**. Next.js in particular renamed caching APIs between 14, 15, and 16; read the installed version's docs rather than recalling a previous project's. See `RULEBOOK/CORE.md` §6.2 and `RULEBOOK/PROBLEM-SOLVING.md` §5.
+**Version discipline.** React 19 and Next.js 15/16 changed several public APIs — `use` as a hook, ref-as-prop, ref cleanup functions, Context as a provider, and Next's explicit caching model. Every API named in this reference set is stable in a current release, but **verify the installed version before relying on a name**. Next.js in particular renamed caching APIs between 14, 15, and 16; read the installed version's docs rather than recalling a previous project's. See `RULEBOOK/CORE.md` §6, non-negotiable 2 and `RULEBOOK/PROBLEM-SOLVING.md` §5.
 
 ## 10. Review checklist
 

@@ -31,7 +31,7 @@ Load this skill when the work involves any of:
 - A substantial new application surface, a new primary flow, or a redesign — which triggers the two-mockup workflow in §7.
 - Reviewing interface work against `RULEBOOK/DELIVERY-STANDARDS.md` §4 evidence.
 
-Do not load the whole set for a one-line copy change in a component that already has a design pattern — match the pattern (`RULEBOOK/CODE-QUALITY.md` §2.9). An existing product with an established brand follows the existing system: match its tokens, spacing, and type, and record the deviations you propose rather than restarting branding.
+Do not load the whole set for a one-line copy change in a component that already has a design pattern — match the pattern (`RULEBOOK/ENGINEERING-PHILOSOPHY.md` §2.9). An existing product with an established brand follows the existing system: match its tokens, spacing, and type, and record the deviations you propose rather than restarting branding.
 
 ## 3. Engineering principles
 

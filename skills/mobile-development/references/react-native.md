@@ -151,7 +151,7 @@ const Row = React.memo(function Row({ id, title, active }: RowProps) {
 });
 ```
 
-Version-dependent note: verify the behaviour against the installed RN version before claiming an optimisation from `StyleSheet.create` (`RULEBOOK/CORE.md` §6.2).
+Version-dependent note: verify the behaviour against the installed RN version before claiming an optimisation from `StyleSheet.create` (`RULEBOOK/CORE.md` §6, non-negotiable 2).
 
 ## 5. The `ScrollView` trap
 

@@ -157,7 +157,7 @@ The correct framing: the UI reflects the policy so the user is not confused; the
 
 ## 7. Testing the denied path
 
-The negative path is tested with a **real request**, not by reasoning that a check exists (`RULEBOOK/SECURITY.md` §15.2).
+The negative path is tested with a **real request**, not by reasoning that a check exists (`RULEBOOK/SECURITY.md` §15, item 2).
 
 ```ts
 // A test that fails if the ownership predicate is ever removed

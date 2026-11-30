@@ -41,9 +41,9 @@ The distinction is the single most important operational fact in this reference.
 
 | Command | Downloads | Writes to your working tree | Merges / rebases |
 |---|---|---|---|
-| **`fetch`** | Yes â€” objects and remote-tracking refs | **No** | No |
-| **`pull`** | Yes | **Yes** | Yes â€” `merge` or `rebase`, depending on configuration |
-| **`push`** | â€” | No | No |
+| **`fetch`** | Yes — objects and remote-tracking refs | **No** | No |
+| **`pull`** | Yes | **Yes** | Yes — `merge` or `rebase`, depending on configuration |
+| **`push`** | — | No | No |
 
 **`git fetch` is always safe.** It downloads what it needs and updates `origin/*`. Your branches, index, and working tree are untouched. There is no reason not to run it.
 
@@ -59,16 +59,16 @@ $ git pull --ff-only --autostash   # as above, stashing local changes automatica
 
 **`--ff-only`** refuses to create a merge commit: if your branch has diverged, it fails and you decide. It is the safe default and it makes an accidental "merge from a dirty tree" impossible.
 
-**`--rebase`** replays your local commits, producing new SHAs. Safe on commits nobody else has; destructive on commits you already pushed (see `history-rewriting.md` Â§3).
+**`--rebase`** replays your local commits, producing new SHAs. Safe on commits nobody else has; destructive on commits you already pushed (see `history-rewriting.md` §3).
 
 ```console
 $ git push                     # push the current branch to its upstream
 $ git push -u origin fix/foo   # push and set the upstream
 $ git push --tags              # push tags explicitly
-$ git push --force-with-lease  # see Â§6
+$ git push --force-with-lease  # see §6
 ```
 
-**Two facts about push:** a normal push is a fast-forward only â€” a non-fast-forward push is rejected and needs `--force-with-lease` â€” and tags are never pushed by a plain `git push`.
+**Two facts about push:** a normal push is a fast-forward only — a non-fast-forward push is rejected and needs `--force-with-lease` — and tags are never pushed by a plain `git push`.
 
 ## 3. Forks and upstreams
 
@@ -96,19 +96,19 @@ A PR is the unit of review. Its quality is a function of two things: the size of
 | Requirement | Why |
 |---|---|
 | **Small** | Review quality falls off a cliff past ~400 lines. A 3,000-line PR is not reviewed; it is skimmed |
-| **Focused** | One logical change. See `commit-hygiene.md` Â§2 |
-| **Self-reviewed first** | Read your own diff as a reviewer (`RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md` Â§8) |
+| **Focused** | One logical change. See `commit-hygiene.md` §2 |
+| **Self-reviewed first** | Read your own diff as a reviewer (`RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md` §8) |
 | **Current** | Rebased on the trunk, so the reviewer reads the change, not the conflicts |
-| **Green** | Build, lint, type-check, tests â€” locally, before pushing |
+| **Green** | Build, lint, type-check, tests — locally, before pushing |
 | **Described** | The description says why, what was rejected, and what is not covered |
 
-The review's obligation in return: read the whole diff, question every choice, and check the negative path â€” not only that the authorized case works (`RULEBOOK/SECURITY.md` Â§3.2).
+The review's obligation in return: read the whole diff, question every choice, and check the negative path — not only that the authorized case works (`RULEBOOK/SECURITY.md` §3.2).
 
 **The size rule, stated plainly:** a PR large enough to need a summary of its parts is a PR that should have been three. Split by logical change. A series of three 120-line PRs is reviewed properly in the time one 2,000-line PR is skimmed.
 
 ## 5. The PR description is a communication artifact
 
-`RULEBOOK/COMMUNICATION.md` Â§2 lists what is communicated before implementation: understanding, scope, ambiguities, decisions. A PR description is that same content, at the end, durable and attached to the change. Where `HANDOFF.md` is the artifact for the Owner, the PR description is the artifact for the reviewer and for whoever reads the history.
+`RULEBOOK/COMMUNICATION.md` §2 lists what is communicated before implementation: understanding, scope, ambiguities, decisions. A PR description is that same content, at the end, durable and attached to the change. Where `HANDOFF.md` is the artifact for the Owner, the PR description is the artifact for the reviewer and for whoever reads the history.
 
 ```markdown
 ## What this changes and why
@@ -132,11 +132,11 @@ database already enforces, and it would still 500 under concurrency.
 
 - The client shows a generic field error; a specific "email already in use"
   message needs a copy change, tracked separately.
-- Not verified against the production data volume â€” the seeded local set is 40 rows.
+- Not verified against the production data volume — the seeded local set is 40 rows.
 
 ## Verification
 
-- `npm test` â€” 142 passed, 0 failed (full output in the CI run, not pasted here
+- `npm test` — 142 passed, 0 failed (full output in the CI run, not pasted here
   because it is 600 lines).
 - Manual: duplicate email submitted, 409 returned with the shared error shape.
 
@@ -149,11 +149,11 @@ Every section of that is information the diff cannot carry. It is also the artif
 
 ## 6. Merge strategy
 
-Three options, and what each does to history â€” and to `bisect`.
+Three options, and what each does to history — and to `bisect`.
 
 | Strategy | Mechanism | History | `bisect` | `revert` | Review comments |
 |---|---|---|---|---|---|
-| **Merge commit** | A real merge commit with two parents | Non-linear; the branch's commits preserved exactly | Accurate â€” each commit is a real change | Each commit revertible individually | Attached to the commits |
+| **Merge commit** | A real merge commit with two parents | Non-linear; the branch's commits preserved exactly | Accurate — each commit is a real change | Each commit revertible individually | Attached to the commits |
 | **Squash merge** | All commits become one on the trunk | Linear; the branch's commits are dropped from the trunk | Land on the squash commit; the bug is "in" that one commit | One revert undoes everything | Moved onto the squash commit |
 | **Rebase merge** | Commits replayed without a merge commit | Linear; commits preserved with new SHAs | Accurate | Each commit revertible individually | Attached to the replayed commits |
 
@@ -163,26 +163,26 @@ Three options, and what each does to history â€” and to `bisect`.
 |---|---|
 | Maximum bisect accuracy, per-commit revert | **Merge commit** or **rebase merge** |
 | A clean linear trunk with one commit per PR | **Squash merge** |
-| Clean commit messages in the trunk | **Squash merge** â€” it forces you to write one good message per change |
-| Full history of the branch's WIP | **Merge commit** â€” but this is usually what you do not want |
+| Clean commit messages in the trunk | **Squash merge** — it forces you to write one good message per change |
+| Full history of the branch's WIP | **Merge commit** — but this is usually what you do not want |
 | The ability to revert part of a change | **Merge commit** or **rebase merge** |
 
-**The honest cost of squash merge:** it destroys information. The branch's commit boundaries â€” which are where "one logical change" was recorded â€” are gone, and a bisect lands on a commit containing multiple changes. In exchange, the trunk becomes a sequence of well-formed commits that each correspond to one reviewable change, which is exactly what most teams want the trunk to be.
+**The honest cost of squash merge:** it destroys information. The branch's commit boundaries — which are where "one logical change" was recorded — are gone, and a bisect lands on a commit containing multiple changes. In exchange, the trunk becomes a sequence of well-formed commits that each correspond to one reviewable change, which is exactly what most teams want the trunk to be.
 
 **The honest cost of merge commit:** every trivial branch leaves a merge commit and possibly a "wip" commit in the permanent history. The information is preserved, including the information nobody wanted.
 
-**The rule for this project:** pick one, write it down as a policy (`RULEBOOK/DECISION-MAKING.md` Â§5), and apply it consistently. `RULEBOOK/ENGINEERING-PHILOSOPHY.md` Â§2.9 â€” consistency with the codebase is worth more than your personal preference. Mixed strategies produce a history that is linear in some places and forked in others, which is the worst of both.
+**The rule for this project:** pick one, write it down as a policy (`RULEBOOK/DECISION-MAKING.md` §5), and apply it consistently. `RULEBOOK/ENGINEERING-PHILOSOPHY.md` §2.9 — consistency with the codebase is worth more than your personal preference. Mixed strategies produce a history that is linear in some places and forked in others, which is the worst of both.
 
 **The squash-merge consequence to plan for:** if you squash-merge, the *commits* on your branch are disposable, so hygiene there is about the final message, not the series. If you merge-commit, hygiene in the series is permanent and `commit-hygiene.md` applies to every commit.
 
 ## 7. Force-push etiquette
 
-Covered in full in `history-rewriting.md` Â§4. The collaboration-specific rules:
+Covered in full in `history-rewriting.md` §4. The collaboration-specific rules:
 
 1. **`--force-with-lease`, always.** Plain `--force` overwrites commits you never saw.
 2. **Never force-push a branch under review without announcing it.** It invalidates every comment location and every reviewer's mental model.
-3. **Never force-push `main` or a release branch** â€” that is a Level 3 decision and it breaks everyone's clone.
-4. **On your own fork, with no open PR, nobody watching** â€” force-push freely.
+3. **Never force-push `main` or a release branch** — that is a Level 3 decision and it breaks everyone's clone.
+4. **On your own fork, with no open PR, nobody watching** — force-push freely.
 5. **After force-pushing, give the reviewer the range-diff** so they can see what changed rather than re-reading the whole PR:
 
 ```console
@@ -194,12 +194,12 @@ $ git range-diff origin/main@{1}...origin/main@{0} HEAD
 | Document | Relationship |
 |---|---|
 | `references/fundamentals.md` | The three trees; the local half of every remote operation |
-| `references/history-rewriting.md` Â§4 | Force-push mechanics and `--force-with-lease` |
-| `references/branching-strategies.md` Â§5 | GitHub Flow, which is built on the PR |
+| `references/history-rewriting.md` §4 | Force-push mechanics and `--force-with-lease` |
+| `references/branching-strategies.md` §5 | GitHub Flow, which is built on the PR |
 | `references/tags-and-releases.md` | Pushing a tag, and the release artifact |
 | `references/commit-hygiene.md` | What a commit in a reviewed branch must contain |
-| `RULEBOOK/COMMUNICATION.md` Â§2, Â§4 | The before/after communication the PR description carries |
-| `RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md` Â§8 | Self-review before requesting another's |
+| `RULEBOOK/COMMUNICATION.md` §2, §4 | The before/after communication the PR description carries |
+| `RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md` §8 | Self-review before requesting another's |
 | `workflows/code-review.md` | The review procedure this reference's output feeds |
 
 ## Failure modes

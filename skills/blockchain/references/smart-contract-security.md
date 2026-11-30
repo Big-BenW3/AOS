@@ -259,4 +259,4 @@ Walk this list, and answer every item for the surface you touched. Where an item
 - **A caller-supplied program ID.** Arbitrary code execution with your signers.
 - **A custom token, or a custom signature scheme.** Your code is now the audit surface.
 - **An upgrade proxy reached for to avoid a design decision.** A permanent trust assumption taken for convenience.
-- **Reporting "security review complete" without the unauthorized request and its response.** `RULEBOOK/SECURITY.md` §15.2 — verify with an actual call, not by reasoning that the check exists.
+- **Reporting "security review complete" without the unauthorized request and its response.** `RULEBOOK/SECURITY.md` §15, item 2 — verify with an actual call, not by reasoning that the check exists.

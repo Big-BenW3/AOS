@@ -4,7 +4,7 @@ This reference owns Expo's managed/bare spectrum, `expo-router`, config plugins,
 
 **Reference source:** Expo https://expo.dev/ · Docs https://docs.expo.dev/
 
-**Version discipline.** Expo ships as an SDK whose packages are version-aligned as a set: the Expo SDK, React Native, and the Expo modules are released together and are only guaranteed compatible at the matching versions. Every name in this file is stable in a current SDK, but verify against the installed SDK before relying on a flag or a field (`RULEBOOK/CORE.md` §6.2).
+**Version discipline.** Expo ships as an SDK whose packages are version-aligned as a set: the Expo SDK, React Native, and the Expo modules are released together and are only guaranteed compatible at the matching versions. Every name in this file is stable in a current SDK, but verify against the installed SDK before relying on a flag or a field (`RULEBOOK/CORE.md` §6, non-negotiable 2).
 
 ## 1. The managed/bare spectrum
 

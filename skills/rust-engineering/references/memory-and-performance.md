@@ -107,7 +107,7 @@ panic = "abort"          # smaller, faster; no unwinding, no Drop on panic
 5. **Record the result** — the number, the workload, and the machine. An unrecorded measurement does not survive the conversation.
 6. Repeat. ENGINEERING-PHILOSOPHY §2.11: algorithmic improvement beats micro-optimization, and micro-optimizations rarely survive a change in requirements.
 
-Never state a speedup number you did not measure on this workload (CORE §6.1: never claim verification you do not have; `RULEBOOK/PROBLEM-SOLVING.md` §5).
+Never state a speedup number you did not measure on this workload (CORE §6, non-negotiable 1: never claim verification you do not have; `RULEBOOK/PROBLEM-SOLVING.md` §5).
 
 ## 9. When `unsafe` is justified
 
@@ -155,5 +155,5 @@ Use `debug_assert!`/`assert!` for invariants you prove locally; use `#[cold]` an
 - `get_unchecked` with a comment that asserts nothing ("should be in range"), which fails the first time the input shape changes.
 - A `Vec` built with `new()` plus a million pushes, when the count was known at the call site.
 - `#[inline(always)]` sprinkled across a crate, growing code size and compile times for no measured gain.
-- Quoting a "3× faster" figure from memory or from another machine's benchmark — a fabricated verification, which `RULEBOOK/CORE.md` §6.1 forbids.
+- Quoting a "3× faster" figure from memory or from another machine's benchmark — a fabricated verification, which `RULEBOOK/CORE.md` §6, non-negotiable 1 forbids.
 - Switching `panic = "abort"` without checking that no code depends on unwinding or `Drop` cleanup.
