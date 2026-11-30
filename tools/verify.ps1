@@ -229,14 +229,31 @@ $script:LineCache = @{}
 $script:TextCache = @{}
 
 function Resolve-RepoRoot {
+    <#
+    .SYNOPSIS
+        Resolves the repository root. -Path wins; otherwise the repository
+        containing this script.
+    .DESCRIPTION
+        Takes the caller's bound parameter as an argument rather than reading
+        $PSBoundParameters from inside this function. That automatic variable
+        is scope-local: inside a function with no declared parameters it is
+        always empty, so a -Path passed at the script level was silently
+        ignored and the script verified its own repository instead of the one
+        requested. In CI that is the worst possible failure -- a green run
+        against the wrong tree.
+    #>
+    param(
+        [AllowNull()][string]$RequestedPath
+    )
+
     $resolved = $null
-    if ($PSBoundParameters.ContainsKey('Path') -and $Path -ne '') {
-        if (-not (Test-Path -LiteralPath $Path)) {
-            throw "The path passed to -Path does not exist: $Path"
+    if (-not [string]::IsNullOrWhiteSpace($RequestedPath)) {
+        if (-not (Test-Path -LiteralPath $RequestedPath)) {
+            throw "The path passed to -Path does not exist: $RequestedPath"
         }
-        $item = Get-Item -LiteralPath $Path -Force
+        $item = Get-Item -LiteralPath $RequestedPath -Force
         if (-not $item.PSIsContainer) {
-            throw "The path passed to -Path is a file, not a directory: $Path"
+            throw "The path passed to -Path is a file, not a directory: $RequestedPath"
         }
         $resolved = $item.FullName
     }
@@ -284,10 +301,25 @@ function Get-MarkdownFiles {
 }
 
 function Get-FileLines {
-    <# Cached line array. Always UTF8: the 5.1 default encoding is ANSI. #>
+    <#
+    .SYNOPSIS
+        Cached line array for a file, or an empty array if it does not exist.
+    .DESCRIPTION
+        Always UTF8: the 5.1 default encoding is ANSI, which mangles the
+        section sign on re-read -- that defect happened once already.
+
+        Returns @() for a missing file rather than throwing. Several checks
+        look for optional adapter files and rely on this; an exception here
+        aborted the whole script mid-run on a partial tree instead of
+        reporting the missing adapter as a finding.
+    #>
     param([string]$FullPath)
     if (-not $script:LineCache.ContainsKey($FullPath)) {
-        $script:LineCache[$FullPath] = @(Get-Content -LiteralPath $FullPath -Encoding UTF8)
+        $lines = @()
+        if (Test-Path -LiteralPath $FullPath) {
+            $lines = @(Get-Content -LiteralPath $FullPath -Encoding UTF8)
+        }
+        $script:LineCache[$FullPath] = $lines
     }
     # Unary comma: keeps a single-line file's result an array.
     return ,$script:LineCache[$FullPath]
@@ -1253,7 +1285,7 @@ function Invoke-CrossLayerCheck {
 # Main
 # ---------------------------------------------------------------------------
 
-$script:RepoRoot = Resolve-RepoRoot
+$script:RepoRoot = Resolve-RepoRoot -RequestedPath $Path
 
 if (-not (Test-RepoLayout $script:RepoRoot)) {
     Write-Out ('Not an AOS repository root: {0}' -f $script:RepoRoot) -Color 'Red'
