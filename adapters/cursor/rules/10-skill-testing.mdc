@@ -21,5 +21,5 @@ wrong or the test is wrong. A question about coverage percentage is not the same
 not outrank a RULEBOOK document on conduct, quality, or delivery (`RULEBOOK/CORE.md` §5.3, §7).
 
 Deleting, weakening, skipping, or retrying-past a test to get green is never the fix: the suite is
-the only independent witness to what your change broke (`RULEBOOK/CORE.md` §6.1). Do not load this
+the only independent witness to what your change broke (`RULEBOOK/CORE.md` §6, non-negotiable 1). Do not load this
 skill for a copy change whose verification is a build and a look.

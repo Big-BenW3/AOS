@@ -117,7 +117,7 @@ Every path is relative to the AOS repository root — the `{{AOS_ROOT}}` of `ada
 
 **Why not the rest:** `system-design` opens when a *boundary* is being decided. `devops-infrastructure` opens at deploy time.
 
-**The trap:** validating in the handler and treating it as authorization. `RULEBOOK/CORE.md` §6.3.
+**The trap:** validating in the handler and treating it as authorization. `RULEBOOK/CORE.md` §6, non-negotiable 3.
 
 ---
 
@@ -189,7 +189,7 @@ SECURITY is not conditional here: `bug-investigation.md`'s load note is explicit
 
 **Why not the rest:** a review does not run the ten stages over somebody else's diff. Stage 8 plus the delivery gate are the relevant parts.
 
-**The trap:** reporting only style. A review that cannot state the consequence of each finding is not a review, and never claim a check was run if it was not (`CORE.md` §6.1).
+**The trap:** reporting only style. A review that cannot state the consequence of each finding is not a review, and never claim a check was run if it was not (`CORE.md` §6, non-negotiable 1).
 
 ---
 

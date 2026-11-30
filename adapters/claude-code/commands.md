@@ -221,7 +221,7 @@ change is consequential, crosses a boundary, or touches security, money, or data
 integrity. A diff past roughly 400 lines is skimmed, not reviewed — split it.
 
 Report findings with severity and consequence. Never weaken or delete a test to get
-green. Never claim a check was run if it was not (`RULEBOOK/CORE.md` §6.1).
+green. Never claim a check was run if it was not (`RULEBOOK/CORE.md` §6, non-negotiable 1).
 ```
 
 **What it does.** Loads the review procedure, the quality enforcement layer, and the security review expectations — plus the reviewability limits that decide whether the diff can be reviewed at all.
@@ -336,5 +336,5 @@ incomplete; the defect is not the incompleteness, it is that it was discovered l
 
 - **Frontmatter.** `description:` is what appears in the slash-command menu. `argument-hint:` is a reminder of what to type. Both are harness presentation, not AOS content.
 - **`allowed-tools:`** may be added to a command file in recent Claude Code versions to pre-approve a tool set for that command. Verify it against your installed version before relying on it; if it is unsupported, the command still works without it.
-- **If a named document is missing**, say so out loud rather than substituting something you have not read. Substituted content is the failure mode `RULEBOOK/CORE.md` §6.2 exists to prevent.
+- **If a named document is missing**, say so out loud rather than substituting something you have not read. Substituted content is the failure mode `RULEBOOK/CORE.md` §6, non-negotiable 2 exists to prevent.
 - **Commands are not a substitute for the load model.** They name the documents; the model still decides, per `CORE.md` §2.2, whether the task needs the ones listed as optional.
