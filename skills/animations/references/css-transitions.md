@@ -103,7 +103,7 @@ The `display` flip happens at the start when entering (so the element exists for
 }
 ```
 
-Both features are current-generation CSS. Verify support in the target browsers before relying on them; `@starting-style` and `allow-discrete` shipped in Chromium and WebKit in 2024–2025 and are **version-dependent**. The fallback is a transition on `opacity` only, with the mount/unmount handled by the framework's presence primitive.
+Both features are current-generation CSS. Verify support in the target browsers before relying on them; `allow-discrete` and `@starting-style` shipped in Chrome 117 (September 2023) and Safari 17.4 (March 2024), and only reached Baseline in August 2024 once Firefox 129 landed — so they are **version-dependent**, and Firefox support is the floor to check. The fallback is a transition on `opacity` only, with the mount/unmount handled by the framework's presence primitive.
 
 ## 4. Animating to `auto`
 

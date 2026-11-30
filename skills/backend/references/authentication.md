@@ -30,9 +30,10 @@ Use a current, memory-hard KDF. Nothing else.
 | KDF | Parameters (OWASP Password Storage Cheat Sheet) | Notes |
 |---|---|---|
 | **argon2id** | m=19456 (19 MiB), t=2, p=1 | The default choice. Memory-hard, so GPU/ASIC attack cost is high |
-| **scrypt** | N=32768, r=8, p=1 | Acceptable; argon2id preferred |
-| **bcrypt** | cost 10 minimum, 12 for new deployments | Acceptable, widely deployed, silently truncates at 72 bytes |
-| PBKDF2, SHA-256, MD5, a custom scheme | — | **Never.** A plain hash is a lookup-table hit, not a password store |
+| **scrypt** | N=2^17 (131072), r=8, p=1 | Acceptable; argon2id preferred. N, r, p trade off: N=2^15 (32 MiB) is only equivalent at p=3, so do not halve N and leave p=1 |
+| **bcrypt** | work factor 10 minimum (OWASP); larger as the verification server's performance allows | Acceptable, but OWASP now scopes it to *legacy* systems where argon2 and scrypt are unavailable. "12 for new deployments" is a house practice, not an OWASP figure — measure it on your own server. Max input 72 bytes on most implementations: cap password length in the schema (`validation.md` §7) |
+| **PBKDF2-HMAC-SHA-256** | 600,000 iterations (SHA-512: 220,000; SHA-1: 1,400,000) | Not the first choice, but the required answer where FIPS-140-validated implementations must be used (NIST SP 800-63B-4 / OWASP) |
+| Plain SHA-256, MD5, a custom scheme | — | **Never.** A plain hash is a lookup-table hit, not a password store |
 
 ```ts
 import argon2 from "argon2";
@@ -218,7 +219,7 @@ Rules that follow:
 
 Required for administrative and high-value accounts, sized by the threat model (`RULEBOOK/SECURITY.md` §2).
 
-**TOTP (RFC 6238).** A shared secret, 6 digits, 30-second step, verified with a window of ±1 step to absorb clock drift.
+**TOTP (RFC 6238).** A shared secret, 6 digits, 30-second step, verified with a window of ±1 step to absorb clock drift. The 30-second step is the RFC's own default (§4.1, restated §5.2); the ±1 window matches its "at most one time step is allowed as the network delay" (§5.2). The digit count is *not* in the RFC — it is a system parameter, and its reference implementation prints 8-digit test vectors; 6 digits is the authenticator-app de facto. Choose it for interop and record that you did. The 20-byte secret follows §5.1's "keys SHOULD be of the length of the HMAC output" for HMAC-SHA-1.
 
 ```ts
 import { createHmac, randomBytes } from "node:crypto";
@@ -306,7 +307,7 @@ Wrong password, no such user            → identical response, identical timing
 
 ## 13. Review checklist
 
-- [ ] Passwords stored with argon2id (or scrypt/bcrypt) at stated cost parameters; never a plain hash.
+- [ ] Passwords stored with argon2id (or scrypt/bcrypt) at stated cost parameters; never a plain hash. PBKDF2 is acceptable only where FIPS-140 validation is required, at 600k iterations for HMAC-SHA-256.
 - [ ] Every secret comparison is constant-time and length-normalized.
 - [ ] Tokens are 256-bit, opaque, generated from a cryptographic source, and stored hashed.
 - [ ] Cookie flags set deliberately, with a stated reason for every deviation; `__Host-` prefix used.

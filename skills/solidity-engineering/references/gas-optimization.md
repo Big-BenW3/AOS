@@ -96,10 +96,10 @@ for (uint256 i; i < arr.length; ) {
     unchecked { ++i; }          // i < arr.length was just verified; no overflow is possible
 }
 
-// CORRECT: the operands are bounded by an earlier check.
-uint256 fee = (amount * feeBps) / 10_000;      // could overflow unbounded
-```
-```solidity
+// CORRECT: the operands are bounded by an earlier check, so the multiply cannot wrap.
+uint256 fee;
+unchecked { fee = (amount * feeBps) / 10_000; }   // amount <= MAX_AMOUNT, feeBps <= MAX_FEE_BPS
+
 // WRONG: no bound stated. Underflow wraps to an enormous balance.
 unchecked {
     balances[msg.sender] -= amount;

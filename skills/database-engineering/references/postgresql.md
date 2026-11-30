@@ -150,7 +150,7 @@ server_idle_timeout = 60
 | `transaction` | For one transaction | Session-level state: `SET`, `DISCARD ALL`-dependent state, **prepared statements** |
 | `statement` | For one statement | Multi-statement transactions — effectively unusable with most drivers |
 
-**`transaction` mode is the normal production choice, and it breaks prepared statements.** Drivers that use named prepared statements (the `node-postgres` default is unnamed; some configurations and several ORMs use named) will fail with `prepared statement "s0" does not exist`. Either disable prepared statements on the client, or use `pgbouncer` 1.21+ with `max_prepared_statements` set. Verify against the deployed `pgbouncer` version before relying on the newer behaviour — this is version-dependent.
+**`transaction` mode is the normal production choice, and it breaks prepared statements.** Drivers that use named prepared statements (the `node-postgres` default is unnamed; some configurations and several ORMs use named) will fail with `prepared statement "s0" does not exist`. Either disable prepared statements on the client, or use `pgbouncer` 1.21+ with `max_prepared_statements` set (since 1.24.0 it is enabled by default at 200). Verify against the deployed `pgbouncer` version before relying on the newer behaviour — this is version-dependent.
 
 - **Never put a pooler in front of the migration runner** without checking lock semantics; DDL wants a session-mode connection.
 - **`server_idle_timeout` discards idle server connections**, which keeps the pool cycling correctly.
@@ -195,7 +195,7 @@ That plan's cost is `3311 loops × index probe`, and the shape comes from custom
 Two more flags worth knowing:
 
 - **`BUFFERS`** separates shared buffers hit from disk read. High `read` counts mean the working set does not fit in memory.
-- **`SETTINGS`** (11+) prints the non-default settings in effect, which is how you discover that `work_mem` or `enable_seqscan` differs from what you assumed.
+- **`SETTINGS`** (12+) prints the non-default settings in effect, which is how you discover that `work_mem` or `enable_seqscan` differs from what you assumed. (Absent from PostgreSQL 11's option list; present from 12 — do not assume it on older servers.)
 
 **Run `EXPLAIN ANALYZE` on production-shaped data with production-shaped statistics, or do not draw conclusions.** A plan on a 200-row development table tells you nothing about the 40 M row one. `ANALYZE` the table first.
 
@@ -206,7 +206,7 @@ The planner is cost-based and its estimates come from `pg_statistic` — sampled
 | Cause | Symptom | Fix |
 |---|---|---|
 | **Stale statistics** | Estimate 1 row, actual 414 | `ANALYZE`; raise `autovacuum_analyze_scale_factor` for the table |
-| **Correlated columns** | Estimates two predicates independently, assumes independence | Extended statistics: `CREATE STATISTICS ... (dependencies, ndistinct)` or `(mcvl)` |
+| **Correlated columns** | Estimates two predicates independently, assumes independence | Extended statistics: `CREATE STATISTICS ... (dependencies, ndistinct)` or `(mcv)` |
 | **A function on an indexed column** | `WHERE lower(email) = $1` does not use the index on `email` | An expression index: `CREATE INDEX ON users (lower(email))` |
 | **A type mismatch** | `WHERE varchar_col = 5` forces a cast and an index scan off | Match the parameter type to the column |
 | **A small `work_mem`** | A sort spills to disk, or the planner prefers a nested loop over a hash join | Raise `work_mem` for the query (carefully — it is per sort node) |
@@ -219,7 +219,7 @@ CREATE STATISTICS stat_city_country (dependencies, ndistinct) ON city, country F
 ANALYZE addresses;
 ```
 
-This is version-dependent in its available options (`dependencies`, `ndistinct`, `mcvl`, `mcevl` arriving at different major versions). Verify the server version before using a specific statistic kind.
+This is version-dependent in its available options: only `dependencies`, `ndistinct`, and `mcv` exist (`dependencies`/`ndistinct` since 10, `mcv` since 12). Verify the server version before using a specific statistic kind.
 
 ## 8. Roles and least privilege
 

@@ -28,7 +28,7 @@ The corollary, and it is the same rule as `RULEBOOK/SECURITY.md` §3.1: **a clie
 | `constraint = <expr>` | The expression evaluates true, else the instruction fails with `Constraint...` | That the expression is the right invariant — this one is entirely yours |
 | `init` + `payer` | Creates the account, funded by `payer`, with the discriminator of `T` | That `payer` agreed to be charged, unless `payer` is also a `Signer` |
 | `init_if_needed` | As above, only if not already present | That a pre-existing account is safe to adopt — this attribute is a known hazard |
-| `close = <target>` | Zeroes lamports and the data, and assigns the target | That the account cannot be revived in the same transaction (see the revival rule below) |
+| `close = <target>` | Moves the lamports to `target`, zeroes the data, and writes the closed discriminator | That the account cannot be revived in the same transaction (see the revival rule below) |
 | `realloc = <n>, realloc::payer = <p>, realloc::zero = <bool>` | Resizes the account and tops up rent from `p` | That the new size is sufficient for the data you are about to write |
 | `Program<'info, T>` | The supplied program account's ID equals the program ID of `T` | Nothing about what that program will do when called |
 | `executable` | `account.executable == true` | That it is the program you intend to call — pair it with `address` |
@@ -68,7 +68,7 @@ Two rules about seeds, both non-negotiable:
 1. **Seeds are your index.** Include every value that determines which record this is, and nothing that a caller controls without validation. A seed derived from raw user input is a collision and a spoofing primitive: if the derivation is ambiguous, one user's account is reachable through another user's seeds.
 2. **Let Anchor compute and store the bump, or validate it yourself.** Passing an attacker-supplied `bump` into seeds that your logic treats as canonical lets the caller search for an alternate derivation that satisfies the constraint. `seeds = [...], bump` has Anchor resolve it from the address; `seeds = [...], bump = user_bump` trusts the caller — use that form only when the address is separately pinned.
 
-`find_program_address` returns the first bump whose derivation falls off the curve. It is slow on-chain; store the canonical bump inside the account at `init` and read it back.
+`find_program_address` returns the *canonical* bump — the highest one whose derivation falls off the curve, because it searches from 255 downward. It is slow on-chain; store the canonical bump inside the account at `init` and read it back.
 
 ## `#[account]` and the discriminator
 

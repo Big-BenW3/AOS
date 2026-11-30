@@ -51,7 +51,7 @@ Do not load it for framework patterns (React, Next.js, Express) — those live i
 | Situation | Decision |
 |---|---|
 | Need deep cloning | `structuredClone`. Dependency only if the payload contains functions/symbols it cannot carry (it throws on those — that is the signal) |
-| Need a unique id | `crypto.randomUUID()` (Node 19+/browsers) or `crypto.getRandomValues` |
+| Need a unique id | `crypto.randomUUID()` (Node 14.17+ / 15.6+; every modern browser — check the browser floor) or `crypto.getRandomValues` |
 | Need a query-string parse | `URL` + `URLSearchParams`. Never string splitting |
 | Need dates formatted or relative | `Intl.DateTimeFormat`, `Intl.RelativeTimeFormat`. `Date` maths by hand is the defect |
 | Debounce/throttle | Only where genuinely needed; a dependency is acceptable (CODE-QUALITY §6), but write the 8-line version first |

@@ -95,7 +95,7 @@ function makeConfig(defaults, userOptions, searchParams) {
 // already constructed by the server framework. Zero new packages.
 ```
 
-Three things the good version does not lose: the deep-merge case, where the payload genuinely nests and a real algorithm is required — use a maintained deep-equal/merge library and answer CODE-QUALITY §6; the uuid case, where `crypto.randomUUID` is available on Node 19+ and every evergreen browser and is strictly better than the package; and the query-string case, where `URLSearchParams` handles encoding, repeated keys, and `+`/`%20` correctly, which most hand-splitting does not.
+Three things the good version does not lose: the deep-merge case, where the payload genuinely nests and a real algorithm is required — use a maintained deep-equal/merge library and answer CODE-QUALITY §6; the uuid case, where `crypto.randomUUID` is available on Node 14.17+ and every modern browser (Node's own docs list it as added in v14.17.0 / v15.6.0, not 19) and is strictly better than the package; and the query-string case, where `URLSearchParams` handles encoding, repeated keys, and `+`/`%20` correctly, which most hand-splitting does not.
 
 ## How this skill relates to the rest of the system
 

@@ -72,7 +72,7 @@ animation-range: 0%, 100%;                 /* percentages of the whole range */
 
 ## 3. Support and the fallback
 
-CSS scroll-driven animations are **current-generation CSS and version-dependent**. They shipped in Chromium in 2024 and in WebKit later; confirm support for your target browsers before relying on them.
+CSS scroll-driven animations are **current-generation CSS and version-dependent**. They shipped in Chromium 115 (July 2023) and in WebKit later; confirm support for your target browsers before relying on them.
 
 ```css
 @supports (animation-timeline: view()) {

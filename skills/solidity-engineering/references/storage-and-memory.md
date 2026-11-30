@@ -4,7 +4,7 @@ Storage is a contract's most expensive resource and its only persistent one. Ope
 
 ## Slots
 
-EVM storage is 2^256 slots of 32 bytes each. A state variable occupies one or more consecutive slots, starting at slot 0 and packing downward per declaration order.
+EVM storage is 2^256 slots of 32 bytes each. A state variable occupies one or more consecutive slots, allocated forward from slot 0 in declaration order; inside a slot, the first-declared value type occupies the low-order bytes and each following one takes the next range upward.
 
 ```solidity
 contract Layout {
@@ -66,7 +66,7 @@ slot(k) = keccak256(abi.encode(k, s))
 
 For nested mappings, iterate: the outer mapping's *value slot* is itself the `s` for the inner encoding.
 
-This is why "reading a mapping" is not one `SLOAD`: it is a keccak hash plus an `SLOAD`, and why the compiler cannot know statically how hot a mapping is. Enumerable mappings (`EnumerableSet`, `EnumerableMap` from OpenZeppelin) additionally store the keys in an array at `keccak256(abi.encode(key))`, so they cost an extra slot per insert and an array read to enumerate.
+This is why "reading a mapping" is not one `SLOAD`: it is a keccak hash plus an `SLOAD`, and why the compiler cannot know statically how hot a mapping is. Enumerable mappings (`EnumerableSet`, `EnumerableMap` from OpenZeppelin) additionally keep the keys in a dynamic array declared at its own slot, so element `i` lives at `keccak256(abi.encode(arraySlot)) + i` — that is an extra slot per insert plus an array read to enumerate.
 
 ```solidity
 // The slot for balances[msg.sender] is:

@@ -164,7 +164,7 @@ The `[T] extends [U]` tuple-wrapping idiom is the standard way to stop distribut
 Conditional and mapped types can recurse (`ElementType` above unwraps one level; nesting arrays needs tail recursion on the conditional result). The compiler guards against runaway instantiation:
 
 - Error 2589, *"Type instantiation is excessively deep and possibly infinite"* — you built an infinite or near-infinite type. The fix is a depth limit (`Depth extends [any, ...Depth[]]` counter pattern), a flatten step, or a simpler type.
-- Error 2580: `infer` in a position it cannot occupy.
+- Error 1338, *"'infer' declarations are only permitted in the 'extends' clause of a conditional type"* — an `infer` outside a conditional's extends clause. (TS 2580 is the unrelated "Cannot find name" diagnostic — do not cite it for this.)
 - Inference depth and instantiation count are finite and version-dependent. A type-level loop that type-checks slowly is a compile-time cost paid by every engineer on every build — treat it as a performance defect (`performance.md`).
 
 ```ts
