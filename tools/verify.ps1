@@ -762,7 +762,7 @@ function Invoke-SectionCitationCheck {
                 $docPath = Join-Path $script:RepoRoot ('RULEBOOK/' + $doc)
                 if (-not (Test-Path -LiteralPath $docPath)) {
                     $invalid++
-                    $issues += ('{0}:{1}: RUELBOOK/{2} does not exist' -f (Get-RelativePath $f.FullName), ($i + 1), $doc)
+                    $issues += ('{0}:{1}: RULEBOOK/{2} does not exist' -f (Get-RelativePath $f.FullName), ($i + 1), $doc)
                     continue
                 }
                 if (Test-SectionExists $doc $major $minor) {
@@ -777,7 +777,7 @@ function Invoke-SectionCitationCheck {
                     $invalid++
                     $shown = $major
                     if ($minor -ne '') { $shown = $major + '.' + $minor }
-                    $issues += ('{0}:{1}: RUELBOOK/{2} section {3} - no such heading' -f (Get-RelativePath $f.FullName), ($i + 1), $doc, $shown)
+                    $issues += ('{0}:{1}: RULEBOOK/{2} section {3} - no such heading' -f (Get-RelativePath $f.FullName), ($i + 1), $doc, $shown)
                 }
             }
         }
@@ -910,7 +910,7 @@ function Get-CodexAlwaysOnSet {
         if ($inSection -and $l -match '^\s{0,3}\d+\.\s') {
             foreach ($m in [regex]::Matches($l, 'RULEBOOK/([A-Za-z0-9._-]+\.md)')) {
                 $found += $m.Groups[1].Value
-                $evidence += ('  AGENTS.md:{0}: RUELBOOK/{1}' -f ($i + 1), $m.Groups[1].Value)
+                $evidence += ('  AGENTS.md:{0}: RULEBOOK/{1}' -f ($i + 1), $m.Groups[1].Value)
             }
         }
     }
@@ -925,7 +925,7 @@ function Get-CodexAlwaysOnSet {
             if ($lines[$i] -match '^\s{0,3}\d+\.\s') {
                 foreach ($m in [regex]::Matches($lines[$i], 'RULEBOOK/([A-Za-z0-9._-]+\.md)')) {
                     $found += $m.Groups[1].Value
-                    $evidence += ('  AGENTS.md:{0}: RUELBOOK/{1}' -f ($i + 1), $m.Groups[1].Value)
+                    $evidence += ('  AGENTS.md:{0}: RULEBOOK/{1}' -f ($i + 1), $m.Groups[1].Value)
                 }
             }
         }
