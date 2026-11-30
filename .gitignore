@@ -15,3 +15,7 @@ build/
 
 # Adapter generated/staging output
 adapters/cursor/.generated/
+
+# Eval run artifacts (assembled prompts and pasted responses).
+# Commit a run deliberately if you want it kept as evidence.
+eval/results/
