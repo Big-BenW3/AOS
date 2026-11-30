@@ -1,0 +1,25 @@
+---
+description: Use when writing, changing, running, or deleting tests — unit, integration, end-to-end, strategy, risk prioritisation, mutation testing, flake budgets, and browser evidence capture with Playwright. Also use when a suite is slow or flaky, when a delivery needs honest verification evidence, or when someone proposes weakening a test to make a build pass.
+globs: **/*.test.ts, **/*.test.tsx, **/*.spec.ts, **/*.spec.tsx, **/*.test.js, **/*.spec.js, **/tests/**, **/test/**, **/e2e/**, **/__tests__/**, **/playwright.config.*, **/vitest.config.*, **/jest.config.*
+alwaysApply: false
+---
+
+# Testing — skill trigger
+
+A file matching one of the globs above is open or in scope, which is why this rule attached. The
+trigger of record is the `description:` in `skills/testing/SKILL.md`; Cursor cannot match on that
+directly, so this rule carries it verbatim and pairs it with globs.
+
+@{{AOS_ROOT}}/skills/testing/SKILL.md
+
+**Load one reference per question, not the whole set.** The routing in `references/core.md` loads
+one file per layer (`RULEBOOK/CORE.md` §2.2).
+
+**This skill outranks general knowledge** when the question is what a test proves, which layer the
+test belongs in, what evidence a delivery needs, and whether a failing test means the code is
+wrong or the test is wrong. A question about coverage percentage is not the same question. It does
+not outrank a RULEBOOK document on conduct, quality, or delivery (`RULEBOOK/CORE.md` §5.3, §7).
+
+Deleting, weakening, skipping, or retrying-past a test to get green is never the fix: the suite is
+the only independent witness to what your change broke (`RULEBOOK/CORE.md` §6.1). Do not load this
+skill for a copy change whose verification is a build and a look.

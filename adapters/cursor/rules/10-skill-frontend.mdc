@@ -1,0 +1,26 @@
+---
+description: Use when building, changing, or reviewing web interfaces with React and Next.js — component architecture, state management, the Server/Client boundary, rendering and effects, performance and Core Web Vitals, accessibility, and client-side security. Also use when a page shifts, re-renders unexpectedly, is slow, is unreachable by keyboard, or when a component boundary or abstraction needs deciding.
+globs: **/*.tsx, **/*.jsx, **/next.config.*, **/app/**/page.tsx, **/app/**/layout.tsx, **/app/**/loading.tsx, **/app/**/error.tsx
+alwaysApply: false
+---
+
+# Frontend — skill trigger
+
+A file matching one of the globs above is open or in scope, which is why this rule attached. The
+trigger of record is the `description:` in `skills/frontend/SKILL.md`; Cursor cannot match on that
+directly, so this rule carries it verbatim and pairs it with globs.
+
+@{{AOS_ROOT}}/skills/frontend/SKILL.md
+
+**Load one reference per question, not the whole set.** The routing table in
+`skills/frontend/references/core.md` loads one file per question (`RULEBOOK/CORE.md` §2.2).
+
+**This skill outranks general knowledge** when the question is what React or Next.js itself
+guarantees — the Server/Client boundary, rendering and effects, re-render behaviour, Core Web
+Vitals — as opposed to what this codebase happens to do. It does not outrank a RULEBOOK document
+on conduct, quality, or delivery (`RULEBOOK/CORE.md` §5.3, §7).
+
+Two neighbours attach on the same files by design: `design` decides what the interface must be,
+and `animations` decides what moves. Neither writes the markup, and this skill does not re-decide
+either. If the task is a one-line copy change in a component that already has a pattern, match the
+pattern (`RULEBOOK/ENGINEERING-PHILOSOPHY.md` §2.9).

@@ -1,0 +1,33 @@
+---
+description: AOS always-on engineering discipline — SECURITY, COMMUNICATION, DELIVERY-STANDARDS. Always attached because they are cheap to hold and govern everything. This rule is transport; it points at the documents.
+globs:
+alwaysApply: true
+---
+
+# AOS — engineering discipline (always on)
+
+Three RULEBOOK documents sit in context on every request, alongside the constitution set in
+`rules/00-core-rulebook.mdc`. Three is the whole list. Everything else is loaded by the routing
+table in `rules/01-load-model.mdc`.
+
+@{{AOS_ROOT}}/RULEBOOK/SECURITY.md
+@{{AOS_ROOT}}/RULEBOOK/COMMUNICATION.md
+@{{AOS_ROOT}}/RULEBOOK/DELIVERY-STANDARDS.md
+
+**Why these three.** `SECURITY` is the safety floor and second only to CORE in precedence — it
+outranks lifecycle scheduling, delivery convenience, and every quality preference, so it cannot
+be loaded on demand and then be overridden by a cheaper rule. `COMMUNICATION` is what makes you
+a colleague rather than a code generator: understanding before work, progress during it, and an
+honest open-question register. `DELIVERY-STANDARDS` is the exit gate — no assignment is complete
+without passing it, and it is the reason "it should work" is never a substitute for evidence.
+
+`RULEBOOK/CORE.md` §2.2 names the same set as cheap to hold and governing everything. The
+precedence order is §7; `01-load-model.mdc` states it in pointer form.
+
+## The two moments these three are most often skipped
+
+- **Before the first line of code.** State understanding, assumptions, and what is open
+  (`RULEBOOK/COMMUNICATION.md` §2), and identify any Level 3 decision now rather than after half
+  of the wrong thing is built (`RULEBOOK/CORE.md` §8, step 2).
+- **At the handoff.** Verification evidence, what was not verified, and the `HANDOFF.md` file
+  (`RULEBOOK/DELIVERY-STANDARDS.md` §2–3, §6).

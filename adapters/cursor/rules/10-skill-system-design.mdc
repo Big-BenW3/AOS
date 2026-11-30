@@ -1,0 +1,27 @@
+---
+description: Use when deciding or reviewing the structure of a system — modular monolith vs microservices, event-driven architecture, caching, queues and messaging, distributed-systems behaviour, and data partitioning. Also use when producing the Stage 5 design output, when a boundary or service split is proposed, or when an architecture change needs a Level 3 authority gate and a written decision record.
+globs: **/docs/architecture/**, **/docs/adr/**, **/adr/**, **/adrs/**, **/*.puml, **/*.plantuml, **/architecture.md, **/system-design*
+alwaysApply: false
+---
+
+# System Design — skill trigger
+
+A file matching one of the globs above is open or in scope, which is why this rule attached. The
+trigger of record is the `description:` in `skills/system-design/SKILL.md`; Cursor cannot match on
+that directly, so this rule carries it verbatim and pairs it with globs.
+
+@{{AOS_ROOT}}/skills/system-design/SKILL.md
+
+**Load one reference per question, not the whole set.** The routing in `references/core.md` loads
+one document per question (`RULEBOOK/CORE.md` §2.2).
+
+**This skill outranks general knowledge** when the question is where a boundary falls and what
+that decision costs — modular monolith vs microservices, caching, queues and messaging,
+distributed-systems behaviour, data partitioning — and when producing the Lifecycle Stage 5 design
+output. It does not outrank a RULEBOOK document on conduct, quality, or delivery
+(`RULEBOOK/CORE.md` §5.3, §7).
+
+Do not load it for an implementation task inside an existing, validated architecture: build to the
+architecture that exists and record the disagreements (`RULEBOOK/CORE.md` §3.2). A major
+architectural change or a new service boundary is Level 3 (`RULEBOOK/CORE.md` §4.2), which needs
+an approval and a written decision record, not a diff.

@@ -1,0 +1,27 @@
+---
+description: Use when building interactive 3D on the web — Three.js scenes, React Three Fiber components, shaders, lighting, model loading, 3D animation, physics, and render-budget decisions. Also use when deciding whether 3D is appropriate at all.
+globs: **/3d*/**, **/r3f/**, **/scene*/**, **/three*.*, **/use-three*.*, **/*.glb, **/*.gltf, **/*.frag, **/*.vert, **/*.glsl, **/*.shader.*
+alwaysApply: false
+---
+
+# 3D Development — skill trigger
+
+A file matching one of the globs above is open or in scope, which is why this rule attached. The
+trigger of record is the `description:` in `skills/3d-development/SKILL.md`; Cursor cannot match
+on that directly, so this rule carries it verbatim and pairs it with globs.
+
+@{{AOS_ROOT}}/skills/3d-development/SKILL.md
+
+**Load one reference per question, not the whole set.** The `references/` directory under the skill
+is depth, loaded one file at a time (`RULEBOOK/CORE.md` §2.2).
+
+**This skill outranks general knowledge** when the question is a rendering budget — asset weight,
+draw calls, shader cost, lighting, physics — and when the question is whether 3D is the
+appropriate answer at all. A heavy model without optimisation is not a better experience; it is an
+abandoned page. It does not outrank a RULEBOOK document on conduct, quality, or delivery
+(`RULEBOOK/CORE.md` §5.3, §7).
+
+The globs below and `animations` overlap: 3D animation is `skills/3d-development/references/animation.md`,
+and the two skills are cross-referenced rather than duplicated. Load both SKILL.md files when the
+work is animated 3D. Scene engines live in `src/`, `app/`, or a `components/` folder that has no
+distinguishing name — **add the project's own directory name to `globs`** (see the README).

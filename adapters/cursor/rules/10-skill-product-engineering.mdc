@@ -1,0 +1,29 @@
+---
+description: Use when a product brief, PRD, or feature request must become an engineering plan — requirements analysis, MVP scoping, user-flow mapping, technical planning, and the definition of shipped, including when the correct answer is not to build at all.
+globs: **/PRD*, **/docs/product/**, **/docs/prd/**
+alwaysApply: false
+---
+
+# Product Engineering — skill trigger
+
+This rule is **primarily instruction-matched, not glob-matched**. The globs below attach it when a
+PRD or a product document is open, but the skill's real trigger is a brief, a feature request, an
+estimate, a scope question, or the moment you are about to declare work done — none of which has a
+file. The `description:` above is carried verbatim from `skills/product-engineering/SKILL.md`.
+
+@{{AOS_ROOT}}/skills/product-engineering/SKILL.md
+
+**Load one reference per question, not the whole set.** The `references/` directory under the skill
+is depth, loaded one file at a time (`RULEBOOK/CORE.md` §2.2).
+
+**This skill outranks general knowledge** when the question is *what* to build and proving the
+decision before the code exists — requirements analysis, MVP scoping, user-flow mapping, technical
+planning, and the definition of shipped. It is engineering work, done by the engineer, not a
+product manager's job that engineers carry out. It does not outrank a RULEBOOK document on
+conduct, quality, or delivery (`RULEBOOK/CORE.md` §5.3, §7).
+
+The three questions it answers are the ones that produce the most expensive mistakes and are
+detected the latest: is this the right thing to build, what is the smallest version that proves it,
+and how do we know when it is done. An architecture error surfaces at Stage 7; a scope error
+surfaces after delivery. Do not load it for a typo fix, a localised bug fix with an obvious cause,
+or a change confined to an existing structure that already answers these questions.

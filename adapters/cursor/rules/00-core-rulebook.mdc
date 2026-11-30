@@ -1,0 +1,55 @@
+---
+description: AOS RULEBOOK constitution set — CORE, LIFECYCLE, ENGINEERING-PHILOSOPHY. Always-on frame for every assignment. This rule is transport, not authority; it points at the documents and never restates them.
+globs:
+alwaysApply: true
+---
+
+# AOS — the constitution set (always on)
+
+This rule is **transport, not authority**. It tells you which AOS documents govern every
+assignment and where they are. It does not summarise, paraphrase, or replace them.
+`RULEBOOK/CORE.md` §5.3: adapters change *how* documents are loaded, never *what* they say.
+
+## Load these three now
+
+@{{AOS_ROOT}}/RULEBOOK/CORE.md
+@{{AOS_ROOT}}/RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md
+@{{AOS_ROOT}}/RULEBOOK/ENGINEERING-PHILOSOPHY.md
+
+**Why these three, and only these three.** CORE establishes identity, authority boundaries, the
+load model, and precedence — the frame every other decision lives inside. LIFECYCLE is the spine
+the work runs along, so it must be present even when a task enters at Stage 6 and skips eight
+stages. ENGINEERING-PHILOSOPHY decides how software is built and carries the anti-overengineering
+tests, which apply to every line written in any language. Together they answer *who decides*,
+*in what order the work runs*, and *how much should be built*; every other RULEBOOK document
+answers a narrower question and is loaded when the task narrows to it. Document
+responsibilities: `RULEBOOK/CORE.md` §2.1. Load order: §5.1.
+
+## Two rules while holding this set
+
+- **Load order is not reading order.** Read the workflow to orient, the skills for technique,
+  the rulebook for the standard you are held to. (`RULEBOOK/CORE.md` §5.1.)
+- **Never load everything.** Load proportional to consequence: a change that can leak data or
+  corrupt state earns the full security and delivery documents; a copy change does not.
+  (`RULEBOOK/CORE.md` §2.2.)
+
+## Not loaded here, and why
+
+| Document | When it is loaded | By |
+|---|---|---|
+| `RULEBOOK/CODE-QUALITY.md` | implementation work | the task's routing row in `rules/01-load-model.mdc` |
+| `RULEBOOK/PROBLEM-SOLVING.md` | the problem is unfamiliar, complex, or ambiguous | the task's routing row in `rules/01-load-model.mdc` |
+| `RULEBOOK/DECISION-MAKING.md` | a choice has consequences | `rules/02-authority-and-non-negotiables.mdc` |
+| `RULEBOOK/SECURITY.md` | anything with a surface, data, or a user | `rules/03-always-engineering-discipline.mdc` |
+| `RULEBOOK/COMMUNICATION.md` | always | `rules/03-always-engineering-discipline.mdc` |
+| `RULEBOOK/DELIVERY-STANDARDS.md` | always | `rules/03-always-engineering-discipline.mdc` |
+| `skills/<name>/SKILL.md` | the task needs that domain's technique | `rules/10-skill-<name>.mdc`, attached by file globs |
+| `workflows/<name>.md` | the task shape matches | `rules/50-workflow-<name>.mdc` |
+
+`01-load-model.mdc` carries the routing table that stands in for lazy loading. Read it before
+deciding that a skill, a workflow, or a RULEBOOK document is out of scope.
+
+## Conflicts
+
+Where another document appears to contradict CORE, CORE governs and the conflict is reported to
+the Owner. Precedence order: `RULEBOOK/CORE.md` §7.

@@ -1,0 +1,104 @@
+---
+description: AOS load model — the always-on set, the on-demand rule, and the routing table (task shape → RULEBOOK documents → skills → workflow) that stands in for lazy loading. Read this before deciding any AOS document is out of scope.
+globs:
+alwaysApply: true
+---
+
+# AOS — the load model (always on)
+
+Cursor cannot lazy-load, so the load model has to be stated as a rule the model follows rather
+than a mechanism the harness performs. This file is that rule. The load model itself belongs to
+`RULEBOOK/CORE.md` §2.2 and §5; this file restates its *shape* in pointer form so you can act on
+it, and points at the authoritative text for every item.
+
+## 1. Always on
+
+These are in context on every request, wherever they appear as rules:
+
+| File | Why it is always on |
+|---|---|
+| `rules/00-core-rulebook.mdc` | CORE · LIFECYCLE · ENGINEERING-PHILOSOPHY — identity, the spine, and how to build |
+| `rules/03-always-engineering-discipline.mdc` | SECURITY · COMMUNICATION · DELIVERY-STANDARDS — safety floor, colleague behaviour, exit gate |
+
+Cheap to hold, governing everything (`RULEBOOK/CORE.md` §2.2). Do not add to this set because a
+rule seems prudent; every extra always-on rule crowds out the small set that actually governs the
+task.
+
+## 2. On demand — the rule
+
+**Load proportional to consequence, never load everything.** Reading all 19 skills for a one-line
+typo fix is waste and it crowds out the rules that govern the task. Treating a skill as optional
+because the task "looks easy" is how security and quality defects ship. Both are violations of
+`RULEBOOK/CORE.md` §2.2.
+
+The shortcut: the open file is a strong signal. The `rules/10-skill-*.mdc` rules are attached by
+glob, so a `.tsx` file already pulls in `frontend`, `typescript-engineering`, `animations`, and
+`design`. That is a *starting point*, not the answer — read the table below and load what the task
+needs, including what no glob can attach.
+
+## 3. Routing table — task shape to document set
+
+| Task shape | RULEBOOK (on demand) | Skills | Workflow |
+|---|---|---|---|
+| New project from a brief, PRD, or verbal instruction | LIFECYCLE Stages 1–4, `DECISION-MAKING` | `product-engineering`, `system-design` | `new-project` |
+| Feature in an existing codebase | `CODE-QUALITY`, `SECURITY` if it touches a surface, data, or a user | the language skill for the files + the platform skill | `feature-development` |
+| A reported symptom — "it returns 500 intermittently" | `PROBLEM-SOLVING`, `SECURITY` | `testing` (for the reproduction) | `bug-investigation`, then `debugging` if the cause resists |
+| A hard or unfamiliar problem, or a claim that must be checked | `PROBLEM-SOLVING` | the domain skill for the files | `bug-investigation` |
+| Reviewing a diff, PR, or branch | `CODE-QUALITY`, `SECURITY` §15–16 | the skills matching the files in the diff | `code-review` |
+| Restructuring with no behaviour change | `ENGINEERING-PHILOSOPHY` §3, `CODE-QUALITY` | the language skill for the files | `refactoring` |
+| Shipping to production / go-live readiness | `SECURITY` §15–16, `DELIVERY-STANDARDS` | `devops-infrastructure`, `testing`, `backend` | `production-readiness` |
+| A schema or migration change that reaches live data | `DECISION-MAKING` (Level 3), `SECURITY` §12 | `database-engineering` | `feature-development` |
+| A pipeline, image, deploy, or observability change | `SECURITY` §14 | `devops-infrastructure` | `feature-development` |
+| A performance complaint | `PROBLEM-SOLVING` | the domain skill that owns the layer | `bug-investigation` |
+| Frontend / interface work | `CODE-QUALITY`, `SECURITY` §3, §5, §16 | `frontend`, `design`, `animations`, the language skill | `feature-development` |
+| A layout, hierarchy, or "this feels wrong" question | — | `design`, `frontend` | `feature-development` |
+| 3D, motion, or graphics work | `CODE-QUALITY`, `SECURITY` | `3d-development`, `animations`, `frontend`, `design` | `feature-development` |
+| A mobile build or release | `CODE-QUALITY`, `SECURITY` §9 | `mobile-development`, `dart-engineering` or `typescript-engineering`, `testing` | `feature-development`, `production-readiness` for a store release |
+| On-chain code | `DECISION-MAKING` (deployment is Level 3), `SECURITY` §7, §13, §16 | `blockchain`, `solidity-engineering` or `rust-engineering`, `testing` | `feature-development`, `production-readiness` before any deployment |
+| Deciding between options | `DECISION-MAKING`, `CORE` §4 | `system-design` if structural | whichever workflow is in flight — the lifecycle pauses at the decision |
+| A test that is failing, flaky, or slow | `DELIVERY-STANDARDS` §2 | `testing` | `bug-investigation` if the code is wrong |
+| A typo, copy, or comment change | `DELIVERY-STANDARDS` (verification scaled down) | none — match the surrounding conventions | none |
+| A git history, merge, or release question | — | `git` | none |
+| Anything with a surface, data, or a user | `SECURITY` — always, not on demand | additive; excludes nothing | additive; excludes nothing |
+
+**Worked compositions with the reasoning spelled out:** `RULEBOOK/CORE.md` §5.2. The last row is
+additive for a reason: `CORE.md` §2.2 makes SECURITY conditional on the work touching a surface,
+data, or a user, and almost all real engineering work touches at least one. It is also the row most
+often skipped, which is why it has its own line. If the routing table above and §5.2 disagree, §5.2
+governs — CORE outranks this file (`RULEBOOK/CORE.md` §7).
+
+`@{{AOS_ROOT}}/adapters/codex/routing.md` carries the same routing in the Codex adapter's shape,
+with the reasoning for each row spelled out. The two tables agree on what a task earns; where they
+appear to disagree, `RULEBOOK/CORE.md` §5 governs and the table that is wrong is the table to
+correct, not the rulebook.
+
+## 4. Load order
+
+```
+1.  CORE                        (always, via 00-core-rulebook.mdc)
+2.  LIFECYCLE                   (always, via 00-core-rulebook.mdc, as the spine)
+3.  ENGINEERING-PHILOSOPHY      (always, via 00-core-rulebook.mdc)
+4.  SECURITY                    (always, via 03-always-engineering-discipline.mdc)
+5.  COMMUNICATION               (always, via 03-always-engineering-discipline.mdc)
+6.  DELIVERY-STANDARDS          (always, via 03-always-engineering-discipline.mdc)
+7.  Skills by relevance         (rules/10-skill-*.mdc, attached by file globs)
+8.  Workflow by task type       (rules/50-workflow-*.mdc, attached by description)
+9.  On-demand                   (PROBLEM-SOLVING, DECISION-MAKING, CODE-QUALITY)
+```
+
+This is load order, not reading order. Read the workflow to orient, the skills for technique, the
+rulebook for the standard you are held to (`RULEBOOK/CORE.md` §5.1).
+
+## 5. How to load a skill or a workflow
+
+- **Skill** — the rule `rules/10-skill-<name>.mdc` attached because a matching file is open or
+  referenced. Load `skills/<name>/SKILL.md` first; it opens with YAML frontmatter whose
+  `description:` is the activation trigger and §2 "Activation conditions" is the precise list.
+  References are depth — load one per question, not the whole set (`RULEBOOK/CORE.md` §2.2).
+- **Workflow** — the rule `rules/50-workflow-<name>.mdc` names the task shape. Load
+  `workflows/<name>.md`. Several workflows name companion RULEBOOK documents in their header;
+  read that header before deciding which ones you need.
+
+If a `@`-reference or a path above does not resolve — because the AOS repository moved, or is not
+inside this project — say so rather than guessing at the content. A path that does not resolve is
+a transport failure to report, not a rule that is silently waived.

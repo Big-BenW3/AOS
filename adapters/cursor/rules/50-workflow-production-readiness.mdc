@@ -1,0 +1,49 @@
+---
+description: AOS production-readiness workflow — the gate a change must pass before it reaches production: security review, rollback, observability, evidence, and handoff. Use when the Owner asks whether something is ready to ship, to deploy, or to release.
+globs:
+alwaysApply: false
+---
+
+# Workflow — production-readiness
+
+The task shape is "this must be safe to put in front of users". This is the procedure; the authority
+lives in the documents it points at.
+
+@{{AOS_ROOT}}/workflows/production-readiness.md
+
+That file runs **Stages 7, 8, 10 in depth**. Its **§1 "The gate is questions with evidence"**
+carries the distinction the whole document turns on: *a checklist gets ticked, a gate gets
+answered.* Read the header's entry conditions first — a release gate run on unverified code
+produces a "no" that costs a day to discover.
+
+**RULEBOOK documents this task type needs** (`RULEBOOK/CORE.md` §5.1, §5.2, and the routing table
+in `rules/01-load-model.mdc`):
+
+- `RULEBOOK/SECURITY.md` §3.1, §3.2, §11, §14, §15, §16 — the review expectations and the
+  pre-delivery checklist.
+- `RULEBOOK/DELIVERY-STANDARDS.md` §1, §3, §6 — the definition of done, the handoff, and the
+  `HANDOFF.md` file.
+- `RULEBOOK/COMMUNICATION.md` §6 — how bad news is delivered.
+- `RULEBOOK/DECISION-MAKING.md` — a deployment window, a cost ceiling, or a rollback strategy is a
+  decision with consequences.
+
+**Skills this task type needs** — this is the row where the *references*, not the `SKILL.md`
+files, are the load target:
+
+- `devops-infrastructure` `references/deployment.md`, `observability.md`, `logging.md`,
+  `infrastructure-security.md` — the rollback, the reachability check, structured lines and
+  correlation IDs, alerts on symptoms.
+- `database-engineering` `references/migrations.md` — both directions exist and the reverse was
+  executed.
+- `git` `references/tags-and-releases.md` — the annotated tag, the artifact hash, the "not
+  included" section.
+- `testing` `references/test-strategy.md` — what the suite must cover for the consequence level.
+- `backend` — the authorization and error-contract paths that must be verified with an actual
+  unauthorized request.
+
+**The authority boundary that governs this task shape.** This is where Level 3 concentrates:
+security or privacy trade-offs, irreversible operations, credential rotation that can break live
+clients, contract deployments, cost ceilings exceeded, and new operational dependencies the team
+must run (`RULEBOOK/CORE.md` §4.2). **Stop before executing.** Present options, implications,
+risks, and a recommendation. Every item in the gate's table needs either the evidence it names or
+an explicit, reasoned "not applicable" — never silently skipped.

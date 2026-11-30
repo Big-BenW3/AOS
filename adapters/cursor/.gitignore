@@ -1,0 +1,3 @@
+# Written by install.ps1 -Mode Symlink: the {{AOS_ROOT}} placeholder is rewritten for the
+# target project, so these are build output, not source. Source lives in rules/.
+.generated/

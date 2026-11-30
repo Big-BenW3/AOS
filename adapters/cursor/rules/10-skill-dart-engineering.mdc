@@ -1,0 +1,27 @@
+---
+description: Dart language engineering for real systems — sound null safety, the type system, async programming, streams and isolates, collections and immutability, and idiomatic object design. Load when writing, reviewing, or refactoring Dart code, Flutter application logic, or Dart packages.
+globs: **/*.dart, **/pubspec.yaml, **/pubspec.lock
+alwaysApply: false
+---
+
+# Dart Engineering — skill trigger
+
+A file matching one of the globs above is open or in scope, which is why this rule attached. The
+trigger of record is the `description:` in `skills/dart-engineering/SKILL.md`; Cursor cannot match
+on that directly, so this rule carries it verbatim and pairs it with globs.
+
+@{{AOS_ROOT}}/skills/dart-engineering/SKILL.md
+
+**Load one reference per question, not the whole set.** The `references/` directory under the skill
+is depth, loaded one file at a time (`RULEBOOK/CORE.md` §2.2).
+
+**This skill outranks general knowledge** when the question is Dart's own semantics — sound null
+safety, the type system, futures and streams, isolates, collections and immutability, idiomatic
+object design — and not a pattern imported from TypeScript or Java. Flutter's widget layer is not
+in this skill; it is `skills/mobile-development/references/flutter.md`, but the boundary is
+deliberately porous: a Flutter defect is frequently a Dart defect wearing a widget's clothes.
+Neither outranks a RULEBOOK document on conduct, quality, or delivery (`RULEBOOK/CORE.md` §5.3,
+§7).
+
+If the task is a copy change in a file with established conventions, match the conventions
+(`RULEBOOK/ENGINEERING-PHILOSOPHY.md` §2.9) rather than re-deriving them.

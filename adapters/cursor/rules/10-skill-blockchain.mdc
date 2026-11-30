@@ -1,0 +1,26 @@
+---
+description: Use when designing, building, or reviewing on-chain software — Solana programs and Anchor, EVM contracts and Solidity, token standards, wallet integration, transaction design, and the on-chain/off-chain split. Also use when choosing a chain, deciding what belongs on-chain, reviewing contract security before deployment, or diagnosing a transaction that reports success but has not settled.
+globs: **/programs/**, **/idls/**, **/Anchor.toml, **/*.sol, **/*.sol.ts
+alwaysApply: false
+---
+
+# Blockchain — skill trigger
+
+A file matching one of the globs above is open or in scope, which is why this rule attached. The
+trigger of record is the `description:` in `skills/blockchain/SKILL.md`; Cursor cannot match on
+that directly, so this rule carries it verbatim and pairs it with globs.
+
+@{{AOS_ROOT}}/skills/blockchain/SKILL.md
+
+**Load one reference per question, not the whole set.** The `references/` directory under the skill
+is depth, loaded one file at a time (`RULEBOOK/CORE.md` §2.2).
+
+**This skill outranks general knowledge** when the question is what belongs on-chain rather than
+off, how a transaction is built and when it has settled, how the on-chain/off-chain boundary is
+drawn, and what a token standard or wallet integration actually promises. It does not outrank a
+RULEBOOK document on conduct, quality, or delivery (`RULEBOOK/CORE.md` §5.3, §7).
+
+Language depth is not duplicated here: Solidity and the EVM live in
+`skills/solidity-engineering/` and Rust in `skills/rust-engineering/`. Those two rules attach on
+`*.sol` and `*.rs` and are correct to attach alongside this one. Contract deployment and a chain
+choice are Level 3 (`RULEBOOK/CORE.md` §4.2).

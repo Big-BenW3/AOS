@@ -1,0 +1,40 @@
+---
+description: AOS debugging workflow — the technique set for when the cause of a failure resists the ordinary investigation. Use when a symptom is reproducible but the mechanism is unknown, when a failure is intermittent, or when the work is finding the cause rather than fixing it.
+globs:
+alwaysApply: false
+---
+
+# Workflow — debugging
+
+The task shape is "the cause is unknown and finding it is the work". This is the procedure; the
+authority lives in the documents it points at.
+
+@{{AOS_ROOT}}/workflows/debugging.md
+
+That file is **deep Stage 2** (`RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md` §13). It ends by
+handing a located cause back to `workflows/bug-investigation.md` §6, where the fix is made and
+verified. Its **§1 "The method"** states what the document is for; its entry conditions are in the
+header.
+
+**RULEBOOK documents this task type needs** (`RULEBOOK/CORE.md` §5.1, §5.2, and the routing table
+in `rules/01-load-model.mdc`):
+
+- `RULEBOOK/PROBLEM-SOLVING.md` — required. The investigation process, the source hierarchy, and
+  the fact/assumption discipline.
+- `RULEBOOK/SECURITY.md` — every bug is a candidate vulnerability.
+- `RULEBOOK/COMMUNICATION.md` §6 — report at discovery.
+
+**Skills this task type needs:**
+
+- `testing` — the reproduction is a test, and an intermittent failure needs characterising.
+- `git` — `bisect`, `blame -C -C -C`, `log -S`, and `reflog`.
+- `devops-infrastructure` `references/logging.md` — correlation IDs, the difference between a
+  lookup and a sampling exercise.
+- The domain skill for the layer the cause lives in, once isolated.
+
+**The authority boundary that governs this task shape.** Debugging is almost entirely Level 1:
+instruments, log lines, and probes inside your own code. Level 3 arrives when the correct fix is
+"change the contract" — a schema change with a migration, or a change that alters what an existing
+user experiences (`RULEBOOK/CORE.md` §4.2). Present it as a decision with options; do not arrive
+with it already shipped. And never treat an intermittent failure as low priority because it is
+intermittent: concurrency bugs are intermittent *and* catastrophic.

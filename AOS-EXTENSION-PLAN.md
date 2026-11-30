@@ -22,9 +22,10 @@ Source brief: the user's "AOS — Advanced Engineering Standards, Language Maste
 | **Agent 3 — `dart-engineering` + `solidity-engineering`** | **Complete and surveyed** — 21/21 files written (plus the 3 product-engineering references, audited directly); §7a records the review and the fixes applied |
 | **Agents 4-11** — the remaining 17 skills | **Launched**, see §6. Progress at the time of the §7a survey recorded there |
 | Consistency review across skills | **Done for the six language skills** — §7a. Not yet run across the whole library |
-| Final report | Not started |
+| `workflows/` (7) and `adapters/` (50, four harnesses) | **Complete** |
+| Final report | **Delivered** |
 
-Files: **197 total under `skills/`; all 198 (including `inspiration/README.md`) now written, 0 empty, ~45,000 lines.**
+Files: **206 under `skills/` (198 originals plus 8 diagram references), all written, 0 empty, ~48,000 lines.** Plus 7 workflows and 50 adapter files. 186 references carry a `## Failure modes` section; 58 diagrams across the 8 new diagram files, each with an explanation of what it shows and why the design makes sense. 698 cited paths across `workflows/` and `adapters/` resolve, 0 broken.
 
 ### Defects found and fixed during the build
 
@@ -35,6 +36,25 @@ Files: **197 total under `skills/`; all 198 (including `inspiration/README.md`) 
 | `transactions.md` cited `database-engineering/references/error-handling.md`, which lives in `backend/` | Fixed |
 | 9 of my own references ended with a checklist instead of the mandated failure-modes section | Added |
 | `README.md` status section stale through most of the build | Updated |
+| 7 files cited the lifecycle document under the misspelled name (2 of them mine) | Normalised against the on-disk filename |
+| **16 `RULEBOOK/CORE.md §6.N` citations pointed at a numbered list, not subsections** | Changed to `§6, non-negotiable N` |
+| **2 files cited `RULEBOOK/CODE-QUALITY.md §2.9` — that section does not exist; it is `ENGINEERING-PHILOSOPHY.md §2.9` (Consistency)** | Fixed in `backend/SKILL.md` and `design/SKILL.md`. Found by the Cursor adapter agent, who fixed its own copies and left the skills for me. |
+| **Mojibake in 10 files** — `Â§` and `â€”`, double-encoded UTF-8 | Detected by comparing rendered output against the read tool; repaired with a character map. Repo now reports 0. |
+
+### Final verification (all checks green)
+
+| Check | Result |
+|---|---|
+| Files under `RULEBOOK/` + `skills/` + `workflows/` + `adapters/` | **274 files, 3.52 MB, 0 empty** (4 `.gitkeep` placeholders excluded) |
+| `skills/` | 19 skills, 206 files, 2.92 MB |
+| `SKILL.md` on the 15-section template | 19 / 19, 0 defects, all with frontmatter |
+| Reference files ending in `## Failure modes` | 186 / 186 |
+| Mermaid diagrams | 58 diagram references + 12 in workflows |
+| Cited `skills/` / `RULEBOOK/` / `workflows/` / `adapters/` paths — skills + workflows | 2,001 valid, 0 broken |
+| Same, workflows + adapters | 698 valid, 0 broken |
+| `RULEBOOK/<doc>.md §N` section citations | 883 valid, 0 invalid |
+| Malformed markdown | 0 |
+| Mojibake | 0 |
 
 ## 2b. Final verification (all checks green)
 
@@ -188,7 +208,7 @@ Five references point at files that are currently 0 bytes and are owned by agent
 - `skills/blockchain/references/token-standards.md` — referenced by Solidity `SKILL.md` §13
 - `skills/mobile-development/references/mobile-performance.md` — referenced by Dart `SKILL.md` §13 and Dart `core.md`
 
-`RULEBOOK/` cross-references all resolve: `CORE.md`, `CODE-QUALITY.md`, `SECURITY.md`, `ENGINEERING-PHILOSOPHY.md`, `PROBLEM-SOLVING.md`, `DECISION-MAKING.md`, `DELIVERY-STANDARDS.md`, `SOFTWARE-DEVELOPMENT-LIFEICYCLE.md`. Section numbers cited (§2.6, §2.11, §3, §4.2, §5, §6, §6.1, §11, §13, §16, §17) match the actual documents.
+`RULEBOOK/` cross-references all resolve: `CORE.md`, `CODE-QUALITY.md`, `SECURITY.md`, `ENGINEERING-PHILOSOPHY.md`, `PROBLEM-SOLVING.md`, `DECISION-MAKING.md`, `DELIVERY-STANDARDS.md`, `SOFTWARE-DEVELOPMENT-LIFECYCLE.md`. Section numbers cited (§2.6, §2.11, §3, §4.2, §5, §6, §6.1, §11, §13, §16, §17) match the actual documents.
 
 ### 7a.5 Content quality flags
 

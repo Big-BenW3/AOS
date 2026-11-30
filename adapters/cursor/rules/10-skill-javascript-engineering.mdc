@@ -1,0 +1,24 @@
+---
+description: JavaScript language and runtime engineering — scope and closures, the event loop, promises, modules, browser and Node runtimes, streams, error handling, and security-relevant platform behaviour. Load when writing, reviewing, or debugging any JavaScript that runs above a framework — plain .js/.mjs/.cjs code, scripts, runtimes, or any task where the platform's own capabilities should be used before reaching for a dependency.
+globs: **/*.js, **/*.mjs, **/*.cjs, **/*.jsx, **/package.json
+alwaysApply: false
+---
+
+# JavaScript Engineering — skill trigger
+
+A file matching one of the globs above is open or in scope, which is why this rule attached. The
+trigger of record is the `description:` in `skills/javascript-engineering/SKILL.md`; Cursor cannot
+match on that directly, so this rule carries it verbatim and pairs it with globs.
+
+@{{AOS_ROOT}}/skills/javascript-engineering/SKILL.md
+
+**Load one reference per question, not the whole set.** The `references/` directory under the skill
+is depth, loaded one file at a time (`RULEBOOK/CORE.md` §2.2).
+
+**This skill outranks general knowledge** when the question is what the language or the runtime
+does — the event loop, promise scheduling, module resolution, streams — and when the question is
+whether the platform already provides what a dependency would. It does not outrank a RULEBOOK
+document on conduct, quality, or delivery (`RULEBOOK/CORE.md` §5.3, §7).
+
+If the task is a copy change in a file with established conventions, match the conventions
+(`RULEBOOK/ENGINEERING-PHILOSOPHY.md` §2.9) rather than re-deriving them.

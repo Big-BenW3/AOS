@@ -47,7 +47,7 @@ Nine documents. One constitution, one spine, seven specialisations.
 | Document | Responsibility |
 |---|---|
 | **`CORE.md`** | The constitution. Engineering identity, the operating model, adaptive lifecycle framing, the three authority levels, the load model, non-negotiables, and document precedence. **Read this first, always.** |
-| **`SOFTWARE-DEVELOPMENT-LIFEICYCLE.md`** | The spine. Ten stages, each with purpose, entry conditions, activities, outputs, completion criteria — and when to skip, combine, or revisit it. |
+| **`SOFTWARE-DEVELOPMENT-LIFECYCLE.md`** | The spine. Ten stages, each with purpose, entry conditions, activities, outputs, completion criteria — and when to skip, combine, or revisit it. |
 | **`ENGINEERING-PHILOSOPHY.md`** | How software should be built. Simplicity vs. correctness, and the anti-overengineering tests. |
 | **`CODE-QUALITY.md`** | What professional-grade code looks like. The enforcement layer for philosophy, including the bloat prohibitions. |
 | **`PROBLEM-SOLVING.md`** | How to investigate unknowns and research hard problems. Source hierarchy, and the discipline of separating fact from assumption. |
@@ -56,7 +56,7 @@ Nine documents. One constitution, one spine, seven specialisations.
 | **`DECISION-MAKING.md`** | How options are evaluated, recommended, and recorded, and which decisions need approval. |
 | **`DELIVERY-STANDARDS.md`** | The exit gate. Definition of done, verification, evidence, visual proof, and `HANDOFF.md`. |
 
-**`SOFTWARE-DEVELOPMENT-LIFEICYCLE.md`** is the one document added to the original eight-file plan. Its responsibility — defining each lifecycle stage's entry and exit conditions — is genuinely distinct from CORE's job of framing *which* stages an assignment enters, and absorbing it into CORE would have forced CORE either to duplicate it or to leave the stage detail unwritten.
+**`SOFTWARE-DEVELOPMENT-LIFECYCLE.md`** is the one document added to the original eight-file plan. Its responsibility — defining each lifecycle stage's entry and exit conditions — is genuinely distinct from CORE's job of framing *which* stages an assignment enters, and absorbing it into CORE would have forced CORE either to duplicate it or to leave the stage detail unwritten.
 
 ### How the documents relate
 
@@ -96,11 +96,22 @@ The load model is deliberately **not** "read everything." Proportional to conseq
 | Area | State |
 |---|---|
 | `RULEBOOK/` | **Complete** — 9 documents, ~20,000 words |
-| `skills/` | **Complete** — 19 skills, 198 files, ~45,000 lines. 19 `SKILL.md` on the 15-section template, 178 references each ending in a failure-modes section. |
-| `workflows/` | **Empty** — 7 documents, all 0 bytes |
-| `adapters/` | **Empty** — 4 harness folders, `.gitkeep` only |
+| `skills/` | **Complete** — 19 skills, 206 files, ~48,000 lines. 19 `SKILL.md` on the 15-section template; 186 references each ending in a failure-modes section; 58 diagrams across 8 diagram references. |
+| `workflows/` | **Complete** — 7 procedures, each mapped to lifecycle stages and to the skills the task type needs. |
+| `adapters/` | **Complete** — Claude Code, Codex, Cursor, and Generic. 50 files. |
 
-**Next: `workflows/` then `adapters/`.** Without adapters this repository is a library with no catalogue — 198 written files nothing can load. `RULEBOOK` cites `workflows/` in roughly twenty places.
+**All four layers are written and cross-referenced.** Every `skills/`, `rulebook/`, `workflow/` and `adapter/` path cited anywhere in the repository resolves — 698 cited paths across workflows and adapters alone, 0 broken.
+
+## The four layers, loadable
+
+| Harness | Mechanism |
+|---|---|
+| **Claude Code** | `@`-imports for the always-on set · `.claude/skills/` for the 19 skills · 7 slash commands for the workflows · `settings.json` encoding the authority levels as permissions |
+| **Codex** | root `AGENTS.md` with the load model made explicit · a 15-row routing table standing in for skill triggers · nested `AGENTS.md` for monorepos |
+| **Cursor** | 4 always-on rules · 19 skill rules with tuned globs · 7 workflow rules |
+| **Generic** | a self-contained system prompt, and a flatten-to-bundle script for agents that cannot load lazily |
+
+See `adapters/claude-code/README.md`, `adapters/codex/README.md`, `adapters/cursor/README.md`, `adapters/generic/README.md`. Each carries its own verification step: ask the agent to state the three authority levels and the load model — if it cannot, the layer did not load.
 
 ## The 19 skills
 

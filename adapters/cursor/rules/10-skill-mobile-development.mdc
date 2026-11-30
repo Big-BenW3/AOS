@@ -1,0 +1,27 @@
+---
+description: Use when building or reviewing iOS and Android applications with React Native, Expo, or Flutter — architecture, navigation, offline-first sync, performance and frame budget, native capabilities and permissions, and store release. Also use when deciding between React Native, Expo, and Flutter, or when diagnosing jank, slow startup, battery drain, or memory warnings on a real device.
+globs: app.json, **/app.json, **/*.dart, **/*.tsx, **/*.jsx, **/react-native.config.*, **/eas.json
+alwaysApply: false
+---
+
+# Mobile Development — skill trigger
+
+A file matching one of the globs above is open or in scope, which is why this rule attached. The
+trigger of record is the `description:` in `skills/mobile-development/SKILL.md`; Cursor cannot
+match on that directly, so this rule carries it verbatim and pairs it with globs.
+
+@{{AOS_ROOT}}/skills/mobile-development/SKILL.md
+
+**Load one reference per question, not the whole set.** The `references/` directory under the skill
+is depth, loaded one file at a time (`RULEBOOK/CORE.md` §2.2). `references/core.md` first.
+
+**This skill outranks general knowledge** when the question is what a phone specifically imposes —
+frame budget, startup time, battery and memory limits, permissions, offline-first sync, background
+execution, and store release — and when choosing between React Native, Expo, and Flutter. It does
+not outrank a RULEBOOK document on conduct, quality, or delivery (`RULEBOOK/CORE.md` §5.3, §7).
+
+`**/*.tsx` and `**/*.dart` are deliberately broad: a React Native screen is a `.tsx` file and a
+Flutter screen is a `.dart` file, so a web React project will attach this rule too. **If the
+project is web-only, drop those two patterns** (see the README). Do not load this skill for a
+one-line copy change in an existing mobile screen — match the surrounding conventions
+(`RULEBOOK/ENGINEERING-PHILOSOPHY.md` §2.9).

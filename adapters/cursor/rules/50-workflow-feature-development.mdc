@@ -1,0 +1,47 @@
+---
+description: AOS feature-development workflow — the procedure for building a new feature inside an existing codebase, from entry conditions through verification. Use when the Owner asks for a new capability, an addition, or work that extends what already exists.
+globs:
+alwaysApply: false
+---
+
+# Workflow — feature-development
+
+The task shape is "this exists, and it must now do something more". This is the procedure; the
+authority lives in the documents it points at.
+
+@{{AOS_ROOT}}/workflows/feature-development.md
+
+That file runs **Stages 1 → 3 → 6 → 7 → 8 → 10** (`RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md`
+§13). Its **§1 "Load set"** names the exact RULEBOOK documents and skill references this task type
+needs — read that section before deciding you have enough.
+
+**RULEBOOK documents this task type needs** (`RULEBOOK/CORE.md` §5.1, §5.2, and the routing table
+in `rules/01-load-model.mdc`):
+
+- `RULEBOOK/CODE-QUALITY.md` — the enforcement layer, applies at Stage 6.
+- `RULEBOOK/SECURITY.md` — whenever the feature touches a surface, data, or a user, which is most
+  of the time.
+- `RULEBOOK/DECISION-MAKING.md` — only when a Level 2 or 3 choice appears.
+- `RULEBOOK/PROBLEM-SOLVING.md` — only when the approach is not yet known.
+- `RULEBOOK/COMMUNICATION.md` §2 — state understanding before implementing.
+
+**Skills this task type needs** — the ones matching the files the feature touches, which is what
+the `rules/10-skill-*.mdc` globs are for:
+
+- The language skill for each language involved.
+- The platform skill: `frontend`, `mobile-development`, `backend`, `3d-development`.
+- `database-engineering` if the feature changes the data layer.
+- `testing` for the Stage 7 evidence.
+- `design` if the feature adds a user-facing surface that has no specification.
+
+**The order matters here.** Inspect the conventions and the adjacent code *first*, before loading
+a skill that tells you how to write it. A skill that contradicts the codebase's established
+pattern loses to the codebase (`RULEBOOK/ENGINEERING-PHILOSOPHY.md` §2.9), and a RULEBOOK document
+beats a skill reference on conduct, quality, and delivery (`RULEBOOK/CORE.md` §7).
+
+**The authority boundary that governs this task shape.** Most feature work is Level 1 and Level 2:
+library choice inside an approved stack, data-model detail, API shape, test strategy. Level 3
+arrives when the feature changes what an existing user experiences, needs a schema migration, or
+adds a dependency the team must run (`RULEBOOK/CORE.md` §4.2). Stage 7 (testing and verification)
+and Stage 10 (delivery) are never skipped — they scale in form, not to zero
+(`RULEBOOK/CORE.md` §3.3).

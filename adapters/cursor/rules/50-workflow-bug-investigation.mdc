@@ -1,0 +1,38 @@
+---
+description: AOS bug-investigation workflow — the procedure for a reported symptom: reproduce, gather evidence, state a hypothesis, bisect, isolate, fix the cause, verify, report. Use when the Owner reports an error, a wrong output, a crash, or a regression.
+globs:
+alwaysApply: false
+---
+
+# Workflow — bug-investigation
+
+The task shape is "a symptom is reported and the job is to make it stop, correctly". This is the
+procedure; the authority lives in the documents it points at.
+
+@{{AOS_ROOT}}/workflows/bug-investigation.md
+
+That file is written in this checkout. Its header states the lifecycle path (Stages 2 → 6 → 7 → 10,
+`RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md` §13) and names the documents to load alongside it:
+`RULEBOOK/PROBLEM-SOLVING.md` (the method), `RULEBOOK/SECURITY.md` (every bug is a candidate
+vulnerability), and `workflows/debugging.md` whenever the cause is not yet known.
+
+**RULEBOOK documents this task type needs** (`RULEBOOK/CORE.md` §5.1, §5.2, and the routing table
+in `rules/01-load-model.mdc`):
+
+- `RULEBOOK/PROBLEM-SOLVING.md` — the depth mechanism for Stage 2, loaded on demand.
+- `RULEBOOK/SECURITY.md` — a bug is a candidate vulnerability until it is shown otherwise.
+- `RULEBOOK/COMMUNICATION.md` §6 — report at discovery, not at delivery.
+- `RULEBOOK/DELIVERY-STANDARDS.md` §1–2 — the verification bar and the evidence rules.
+
+**Skills this task type needs:**
+
+- `testing` — required. The reproduction is a test, and the fix ends in a regression test.
+- `git` — `bisect`, `blame -C -C -C`, `log -S`, and worktrees when the suspect commit is unknown.
+- The domain skill for the layer the cause lives in, once isolated.
+
+**The authority boundary that governs this task shape.** A bug report enters at Stage 2; it does
+not authorise running the full lifecycle (`RULEBOOK/CORE.md` §3.2). If the cause is a
+vulnerability, stop treating it as a bug fix: the fix and the disclosure are different decisions,
+the disclosure is Level 3, and a committed secret is already compromised
+(`RULEBOOK/SECURITY.md` §15–16, §7). Never claim a fix works without re-running the reproduction,
+and never delete or weaken a test to get green.

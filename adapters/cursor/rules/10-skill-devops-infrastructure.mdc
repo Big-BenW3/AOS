@@ -1,0 +1,28 @@
+---
+description: Use when building, changing, or reviewing the infrastructure an application runs on — Docker images, CI/CD pipelines, deployment strategies, observability, structured logging, and infrastructure security. Also use when diagnosing a failed deploy, a pipeline that is too slow to trust, a missing or untested rollback, or an infrastructure change that needs a security and authority review.
+globs: **/Dockerfile, **/Dockerfile.*, **/docker-compose*, **/.github/workflows/**, **/.gitlab-ci.yml, **/*.tf, **/*.tfvars, **/k8s/**, **/helm/**, **/chart/**, **/Makefile
+alwaysApply: false
+---
+
+# DevOps and Infrastructure — skill trigger
+
+A file matching one of the globs above is open or in scope, which is why this rule attached. The
+trigger of record is the `description:` in `skills/devops-infrastructure/SKILL.md`; Cursor cannot
+match on that directly, so this rule carries it verbatim and pairs it with globs.
+
+@{{AOS_ROOT}}/skills/devops-infrastructure/SKILL.md
+
+**Load one reference per question, not the whole set.** A single-file change is one reference plus
+the relevant RULEBOOK documents, not the whole set (`RULEBOOK/CORE.md` §2.2). `references/core.md`
+§9 carries the routing.
+
+**This skill outranks general knowledge** when the question is the artifact's path to production —
+image build, CI/CD merge gate, deploy strategy, observability, structured logging, and
+infrastructure security — and when diagnosing a failed deploy, an untested rollback, or a pipeline
+too slow to trust. It does not outrank a RULEBOOK document on conduct, quality, or delivery
+(`RULEBOOK/CORE.md` §5.3, §7); where an infrastructure rule and `RULEBOOK/SECURITY.md` §14
+disagree, SECURITY holds.
+
+Do not load it to run a build locally. Load it when the change crosses a boundary a user depends
+on. Infrastructure changes need a security and authority review, and a new paid or operational
+dependency the team must run is Level 3 (`RULEBOOK/CORE.md` §4.2).

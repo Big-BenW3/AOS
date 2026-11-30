@@ -1,0 +1,43 @@
+---
+description: AOS code-review workflow — the procedure for reviewing a diff, a PR, or a branch against quality and security standards before it lands. Use when the Owner asks for a review, a PR check, or "look at this diff".
+globs:
+alwaysApply: false
+---
+
+# Workflow — code-review
+
+The task shape is "judge a change that already exists, before it lands". This is the procedure; the
+authority lives in the documents it points at.
+
+@{{AOS_ROOT}}/workflows/code-review.md
+
+That file is **Stage 8** of the lifecycle, applied to your own diff before anyone else's, then to
+theirs. Its **§1 "What this workflow decides"** states the two obligations that run through the
+whole procedure; the entry conditions are in the header — a review requested on a red diff is a
+review of the wrong thing.
+
+**RULEBOOK documents this task type needs** (`RULEBOOK/CORE.md` §5.1, §5.2, and the routing table
+in `rules/01-load-model.mdc`):
+
+- `RULEBOOK/CODE-QUALITY.md` — the standard the change is held to.
+- `RULEBOOK/SECURITY.md` §15–16 — the security review expectations and the pre-delivery checklist.
+- `RULEBOOK/ENGINEERING-PHILOSOPHY.md` §4 — the anti-overengineering test for anything the change
+  adds.
+- `RULEBOOK/DELIVERY-STANDARDS.md` — whether the evidence supports the claim made about the
+  change.
+
+**Skills this task type needs** — the ones matching the files in the diff, which is what the
+`rules/10-skill-*.mdc` globs are for:
+
+- The language skill for each language in the diff.
+- `testing` — what the tests prove, and what they do not.
+- `git` — reading the diff and the history it belongs to.
+- The platform skill: `frontend`, `backend`, `database-engineering`, `devops-infrastructure`.
+
+**The authority boundary that governs this task shape.** Reviewing is Level 2: you state the
+trade-offs and make a recommendation. It becomes Level 3 when the only way to make a check pass is
+to weaken a control, loosen access, or change what data is collected, sent, or retained
+(`RULEBOOK/CORE.md` §4.2). A review that finds a vulnerability is not a code comment — walk
+`RULEBOOK/SECURITY.md` §16's checklist, verify each protected operation with an actual unauthorized
+request, and report the finding before the change lands. A review that cannot state the
+consequence of each finding is not a review.

@@ -1,0 +1,28 @@
+---
+description: Use when working with git — the object model, branching strategy, commit and history hygiene, conflict resolution, remotes and PR workflows, tags and releases, hooks, submodules and monorepos — and when history, merges, or a leaked secret must be reasoned about rather than guessed at.
+globs:
+alwaysApply: false
+---
+
+# Git — skill trigger
+
+This rule has **no globs**. Git's questions are not about which file is open — they are about
+history, refs, and merges, which are properties of the repository rather than of a file. It is
+attached by the model matching this `description:`, which is carried verbatim from
+`skills/git/SKILL.md`.
+
+@{{AOS_ROOT}}/skills/git/SKILL.md
+
+**Load one reference per question, not the whole set.** The `references/` directory under the skill
+is depth, loaded one file at a time (`RULEBOOK/CORE.md` §2.2).
+
+**This skill outranks general knowledge** when the question is the object model, a branching
+strategy, commit and history hygiene, conflict resolution, remotes and PR workflows, tags and
+releases, hooks, submodules, or monorepos — and above all when something must be reasoned about
+rather than guessed at. It does not outrank a RULEBOOK document on conduct, quality, or delivery
+(`RULEBOOK/CORE.md` §5.3, §7).
+
+The governing principle: **history is for readers, and an unreadable history is a maintenance
+cost.** One logical change per commit is what keeps `git bisect` and `git revert` usable. A
+committed secret is already compromised — rotate first, then scrub history; scrubbing alone does
+not un-leak it (`RULEBOOK/SECURITY.md` §7, `skills/git/references/history-rewriting.md` §5).

@@ -1,0 +1,42 @@
+---
+description: AOS new-project workflow — the procedure for turning a brief, a PRD, or a verbal instruction into an engineering plan and a first version. Use when the Owner asks to start a project, create a new application, or plan work that does not exist yet.
+globs:
+alwaysApply: false
+---
+
+# Workflow — new-project
+
+The task shape is "there is nothing yet, or only a brief". This is the procedure; the authority
+lives in the documents it points at.
+
+@{{AOS_ROOT}}/workflows/new-project.md
+
+That file runs **Stages 1 → 10 in full** (`RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md` §13). Its
+**§1 "Load set"** names the exact RULEBOOK documents and skill references this task type needs —
+read that section before deciding you have enough.
+
+**RULEBOOK documents this task type needs** (`RULEBOOK/CORE.md` §5.1, §5.2, and the routing table
+in `rules/01-load-model.mdc`):
+
+- `RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md` — Stages 1–5, written down rather than held in
+  your head: on a new project they are the plan and the design another engineer must be able to
+  argue with.
+- `RULEBOOK/DECISION-MAKING.md` — a new project is a stack of choices with consequences.
+- `RULEBOOK/PROBLEM-SOLVING.md` — only while Stage 2 unknowns remain.
+- `RULEBOOK/CODE-QUALITY.md` — from the first line of implementation, Stage 6 onward.
+
+**Skills this task type needs:**
+
+- `product-engineering` — required. Requirements analysis, MVP scoping, technical planning, and
+  the definition of shipped, including when the correct answer is not to build at all.
+- `system-design` — required once the shape of the system is in question.
+- `testing` — before Stage 7, not after.
+- `design` and `frontend` once there is a user-facing surface.
+
+**The authority boundary that governs this task shape.** A new project is where Level 3 decisions
+arrive first: core framework, database engine, cloud provider, auth provider, a new service
+boundary. Identify them before Stage 5 and present them before implementing
+(`RULEBOOK/CORE.md` §8 step 2, §4.2). Do not arrive at the Owner with an architecture already
+built. A verbal or informal instruction enters at Stage 1 — clarify until the entry conditions are
+met (`RULEBOOK/CORE.md` §3.2). And do not load nineteen skills because the project is large: load
+the two or three the current stage needs.

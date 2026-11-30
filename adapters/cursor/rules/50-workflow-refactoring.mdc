@@ -1,0 +1,42 @@
+---
+description: AOS refactoring workflow — the procedure for restructuring code with no behaviour change, in reviewable steps, without losing the safety net. Use when the Owner asks to clean up, restructure, extract, rename, or improve the shape of existing code.
+globs:
+alwaysApply: false
+---
+
+# Workflow — refactoring
+
+The task shape is "same behaviour, better shape". This is the procedure; the authority lives in the
+documents it points at.
+
+@{{AOS_ROOT}}/workflows/refactoring.md
+
+That file runs **Stages 1 → 5 → 6 → 7 → 8** as a sequence of verified steps rather than a rewrite.
+Its **§1 "What makes it a refactor"** states the two clauses that matter, and the second is what
+makes the first checkable: *behaviour is held constant, and a test suite proves it.* Read the
+header's entry conditions before touching anything — without a suite, or characterisation tests
+written first, there is no entry condition and no refactor.
+
+**RULEBOOK documents this task type needs** (`RULEBOOK/CORE.md` §5.1, §5.2, and the routing table
+in `rules/01-load-model.mdc`):
+
+- `RULEBOOK/ENGINEERING-PHILOSOPHY.md` §3, §4 — the simplicity/correctness trade-off, which is the
+  whole question here.
+- `RULEBOOK/CODE-QUALITY.md` — what the improved shape must look like, and the bloat prohibitions.
+- `RULEBOOK/DELIVERY-STANDARDS.md` — the verification bar: a refactor is not done because it looks
+  tidier, it is done because the behaviour is demonstrably unchanged.
+
+**Skills this task type needs:**
+
+- The language skill for the files being restructured — abstraction, module boundaries, and error
+  representation are language-shaped.
+- `testing` `references/test-strategy.md` — what a characterisation suite must cover, and what a
+  test must catch.
+- `git` `references/commit-hygiene.md` — never mix a refactor and a behaviour change in one commit.
+- `workflows/code-review.md` — the whole series, self-reviewed as one diff.
+
+**The authority boundary that governs this task shape.** An ordinary refactor within a file is
+Level 1 (`RULEBOOK/CORE.md` §4.1). It becomes Level 2 or Level 3 when it moves a service boundary,
+changes an API contract another consumer depends on, or restructures the database
+(`RULEBOOK/CORE.md` §4.2). Calling a rewrite a refactor is the trap: behaviour change makes it a
+rewrite, with the design, authority, and verification that come with one.

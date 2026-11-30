@@ -1,0 +1,24 @@
+---
+description: Idiomatic Rust engineering — ownership and borrowing, lifetimes, traits and generics, pattern matching, error handling, concurrency, async Rust, and memory/performance — and how to apply them when writing, reviewing, or debugging Rust.
+globs: **/*.rs, **/Cargo.toml
+alwaysApply: false
+---
+
+# Rust Engineering — skill trigger
+
+A file matching one of the globs above is open or in scope, which is why this rule attached. The
+trigger of record is the `description:` in `skills/rust-engineering/SKILL.md`; Cursor cannot match
+on that directly, so this rule carries it verbatim and pairs it with globs.
+
+@{{AOS_ROOT}}/skills/rust-engineering/SKILL.md
+
+**Load one reference per question, not the whole set.** The `references/` directory under the skill
+is depth, loaded one file at a time (`RULEBOOK/CORE.md` §2.2).
+
+**This skill outranks general knowledge** when the question is ownership-shaped API design, error
+modelling, lifetimes, traits, and whether a `.clone()` or an `Arc<Mutex<_>>` is a real need or a
+workaround for the borrow checker. Rust is not TypeScript with a stricter compiler. It does not
+outrank a RULEBOOK document on conduct, quality, or delivery (`RULEBOOK/CORE.md` §5.3, §7).
+
+If the task is a copy change in a file with established conventions, match the conventions
+(`RULEBOOK/ENGINEERING-PHILOSOPHY.md` §2.9) rather than re-deriving them.

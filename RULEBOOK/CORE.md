@@ -260,7 +260,7 @@ When two documents appear to disagree, resolve in this order and report the conf
 
 ```mermaid
 graph TD
-    A[CORE — constitution] --> B[SOFTWARE-DEVELOPMENT-LIFEICYCLE]
+    A[CORE — constitution] --> B[SOFTWARE-DEVELOPMENT-LIFECYCLE]
     A --> C[SECURITY — safety floor]
     B --> D[DELIVERY-STANDARDS]
     C --> D

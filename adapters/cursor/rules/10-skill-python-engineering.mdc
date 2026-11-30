@@ -1,0 +1,25 @@
+---
+description: Idiomatic Python 3 engineering — language fundamentals, type hints, data structures, functions vs classes, decorators, asyncio, exceptions, and packaging — and how to apply them when writing, reviewing, or debugging Python.
+globs: **/*.py, **/*.pyi, **/pyproject.toml, **/requirements*.txt, **/setup.py, **/setup.cfg
+alwaysApply: false
+---
+
+# Python Engineering — skill trigger
+
+A file matching one of the globs above is open or in scope, which is why this rule attached. The
+trigger of record is the `description:` in `skills/python-engineering/SKILL.md`; Cursor cannot
+match on that directly, so this rule carries it verbatim and pairs it with globs.
+
+@{{AOS_ROOT}}/skills/python-engineering/SKILL.md
+
+**Load one reference per question, not the whole set.** The `references/` directory under the skill
+is depth, loaded one file at a time (`RULEBOOK/CORE.md` §2.2).
+
+**This skill outranks general knowledge** when the question is what idiomatic Python looks like —
+type hints at boundaries, a function over a class, a dataclass over a hand-written `__init__`,
+decorators, asyncio, exceptions, and packaging. Most defects in agent-written Python here are
+transplanted patterns, not syntax errors. It does not outrank a RULEBOOK document on conduct,
+quality, or delivery (`RULEBOOK/CORE.md` §5.3, §7).
+
+If the task is a copy change in a file with established conventions, match the conventions
+(`RULEBOOK/ENGINEERING-PHILOSOPHY.md` §2.9) rather than re-deriving them.

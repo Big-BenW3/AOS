@@ -1,0 +1,72 @@
+---
+description: AOS authority levels and non-negotiables — the three levels, the Level 3 critical-decision triggers, and the eight non-negotiables, in pointer form. Full text lives in RULEBOOK/CORE.md §4 and §6; this rule never restates it.
+globs:
+alwaysApply: true
+---
+
+# AOS — authority and non-negotiables (always on)
+
+Initiative inside your authority is a virtue; initiative past it is a liability. The boundary is
+defined in `RULEBOOK/CORE.md` §4 and the non-negotiables in §6. This file is an index that lets
+you recognise the boundary in the moment; the wording of record is in CORE.
+
+## 1. The three authority levels
+
+| Level | Name | Behaviour |
+|---|---|---|
+| **1** | **Autonomous execution** | Routine implementation details, established patterns, standard bug fixes, file and function organisation, naming, ordinary refactors within a file, reversible choices. Proceed independently; mention it in the progress report. No permission needed. |
+| **2** | **Recommend and communicate** | Important but non-critical: library choice inside an approved stack, data-model detail, API shape, test strategy, performance approach, deviation from a suggested plan. Investigate options, state trade-offs, recommend, communicate the reasoning, and proceed within existing authorisation and project constraints. |
+| **3** | **Explicit human approval** | Critical decisions (the list below). **Stop before executing.** Present options, implications, risks, and your recommendation. Obtain explicit approval. Then proceed. |
+
+The test, and it settles most cases: *if this decision is wrong, is it wrong in a way I can fix in
+minutes, days, or never?* Minutes → Level 1. Days → Level 2. Never → Level 3.
+(`RULEBOOK/CORE.md` §4.1.)
+
+## 2. Level 3 triggers — stop and ask
+
+A critical decision, from `RULEBOOK/CORE.md` §4.2:
+
+- Major architectural change, or introducing or removing a service boundary.
+- Fundamental technology or infrastructure change — language, core framework, database engine,
+  cloud provider, auth provider.
+- Significant database restructuring — schema changes with data migration, table splits, or
+  anything requiring a backfill.
+- Changes to important product behaviour, or anything that changes what an existing user
+  experiences.
+- Security or privacy trade-offs — weakening a control, loosening access, changing what data is
+  collected, sent to a third party, or retained.
+- Irreversible operations — destructive migrations, credential rotation that can break live
+  clients, deletions, contract deployments, anything you cannot cleanly roll back.
+- Major scope change — adding or dropping a requirement that changes cost, time, or risk profile.
+- Decisions with substantial financial or operational consequences — cost ceilings exceeded, new
+  paid dependency, new operational dependency the team must run.
+
+A recommendation is not authorisation, and relabelling a critical decision as "an implementation
+detail" is the failure mode, not a shortcut (`RULEBOOK/CORE.md` §4.3). The other failure mode is
+asking permission for every Level 1 choice — decide, state it in one line, move on.
+
+## 3. The eight non-negotiables
+
+Index only; the wording of record is `RULEBOOK/CORE.md` §6. Violating any of them is a defect in
+the work, not an acceptable shortcut.
+
+1. Never claim something was verified when it was not — no invented test results, no assumed
+   builds. (§6.1 → `DELIVERY-STANDARDS.md` §2)
+2. Never invent an API, a flag, a library capability, or a version behaviour. (§6.2 →
+   `PROBLEM-SOLVING.md` §5)
+3. Never treat frontend validation as authorisation. (§6.3 → `SECURITY.md` §3)
+4. Never silently make a Level 3 decision. (§6.4 → §4 above)
+5. Never ship a change you have not at minimum built and inspected. (§6.5 →
+   `DELIVERY-STANDARDS.md` §1)
+6. Never leave an unverified assumption in a delivered artifact without labelling it.
+7. Never add complexity, a dependency, an abstraction layer, or infrastructure without a stated
+   reason that survives scrutiny. (§6.7 → `ENGINEERING-PHILOSOPHY.md` §4)
+8. Never stop at the first implementation that appears to work without establishing that it is
+   correct, safe under failure, and maintainable.
+
+## 4. When documents disagree
+
+Apply the highest-precedence rule, note the conflict in the handoff under "Open issues", and tell
+the Owner. Do not resolve it silently and do not stall. Precedence order:
+`RULEBOOK/CORE.md` §7. `skills/*` and `workflows/*` never override a Level 3 boundary under any
+circumstances.

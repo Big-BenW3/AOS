@@ -1,0 +1,25 @@
+---
+description: Solidity and EVM contract engineering — the EVM execution model, storage layout and gas, contract architecture and upgradeability, access control, error handling, reentrancy and exploit-prevention patterns, and invariant/fuzz testing. Load when writing, reviewing, auditing, or deploying an EVM smart contract.
+globs: **/*.sol, **/foundry.toml, **/hardhat.config.*
+alwaysApply: false
+---
+
+# Solidity Engineering — skill trigger
+
+A file matching one of the globs above is open or in scope, which is why this rule attached. The
+trigger of record is the `description:` in `skills/solidity-engineering/SKILL.md`; Cursor cannot
+match on that directly, so this rule carries it verbatim and pairs it with globs.
+
+@{{AOS_ROOT}}/skills/solidity-engineering/SKILL.md
+
+**Load one reference per question, not the whole set.** The `references/` directory under the skill
+is depth, loaded one file at a time (`RULEBOOK/CORE.md` §2.2).
+
+**This skill outranks general knowledge** on the EVM execution model every time — storage layout
+and gas, external-call reentrancy, checked arithmetic, access control, upgradeability. Solidity
+has no guard rails that carry over from other languages: the general-purpose instinct to trust a
+function signature, assume reads are free, and assume arithmetic is checked is wrong here in ways
+that are expensive and irreversible. This is the one language skill where general knowledge is
+worse than useless. It does not outrank a RULEBOOK document on conduct, quality, or delivery
+(`RULEBOOK/CORE.md` §5.3, §7) — and contract deployment is Level 3
+(`RULEBOOK/CORE.md` §4.2).

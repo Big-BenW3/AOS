@@ -1,0 +1,26 @@
+---
+description: Use when building or reviewing any user-facing interface — visual hierarchy, colour and typography, spacing and layout, responsive behaviour, interaction design, and motion intent. Also use when producing the two mandated mockup directions for a substantial new application, when an interface is confusing rather than broken, or when establishing or extending a design system.
+globs: **/*.css, **/*.scss, **/*.less, **/tailwind.config.*, **/design-tokens/**, **/tokens/**, **/theme*, **/*.stories.tsx
+alwaysApply: false
+---
+
+# Design — skill trigger
+
+A file matching one of the globs above is open or in scope, which is why this rule attached. The
+trigger of record is the `description:` in `skills/design/SKILL.md`; Cursor cannot match on that
+directly, so this rule carries it verbatim and pairs it with globs.
+
+@{{AOS_ROOT}}/skills/design/SKILL.md
+
+**Load one reference per question, not the whole set.** The `references/` directory under the skill
+is depth, loaded one file at a time (`RULEBOOK/CORE.md` §2.2).
+
+**This skill outranks general knowledge** when the question is what the interface must be — intent,
+hierarchy, tokens, spacing, type — and not the decoration applied afterwards. It does not outrank
+a RULEBOOK document on conduct, quality, or delivery (`RULEBOOK/CORE.md` §5.3, §7).
+
+This skill decides; `skills/frontend/` implements what is decided here. Design is the
+specification of intent, not a layer an engineer may quietly substitute for their own. An existing
+product with an established brand follows the existing system: match its tokens, spacing, and
+type, and record the deviations you propose rather than restarting branding. A substantial new
+application surface or a redesign triggers the two-mockup workflow in the skill's §7.

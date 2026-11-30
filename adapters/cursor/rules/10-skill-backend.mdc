@@ -1,0 +1,27 @@
+---
+description: Use when building, changing, or reviewing server-side code — HTTP APIs, route handlers, authentication, authorization, validation, background jobs, and the point at which a service stops scaling. Also use when a handler is bloated, an endpoint returns the wrong error category, a denied path was never tested, or a security-sensitive surface needs review before delivery.
+globs: **/api/**, **/routes/**, **/server/**, **/*.controller.ts, **/route.ts, **/app/**/route.ts, **/pages/api/**, **/main.py, **/app.py
+alwaysApply: false
+---
+
+# Backend — skill trigger
+
+A file matching one of the globs above is open or in scope, which is why this rule attached. The
+trigger of record is the `description:` in `skills/backend/SKILL.md`; Cursor cannot match on that
+directly, so this rule carries it verbatim and pairs it with globs.
+
+@{{AOS_ROOT}}/skills/backend/SKILL.md
+
+**Load one reference per question, not the whole set.** A validation change on one route is
+`references/validation.md` plus the relevant RULEBOOK documents, not nine further references
+(`RULEBOOK/CORE.md` §2.2).
+
+**This skill outranks general knowledge** when the question is the shape of the server boundary —
+route architecture, request validation, authentication, authorization, background jobs, error
+contracts, and the point at which a service stops scaling. It does not outrank a RULEBOOK document
+on conduct, quality, or delivery (`RULEBOOK/CORE.md` §5.3, §7); where a backend rule and
+`RULEBOOK/SECURITY.md` disagree, SECURITY holds.
+
+Persistence and query shape are not in this skill — load `skills/database-engineering/` alongside
+it. If the task is a one-line copy change in a handler that already follows the local convention,
+match the convention (`RULEBOOK/ENGINEERING-PHILOSOPHY.md` §2.9).

@@ -1,0 +1,26 @@
+---
+description: Use when designing, changing, or reviewing the data layer — schema and entity modelling, constraints, indexes, migrations, transactions, isolation, PostgreSQL and Redis behaviour, ORM choice and N+1. Also use when a schema change must reach live data, a query is slow, a deadlock or write-skew appeared, or a cache needs an invalidation story.
+globs: **/*.sql, **/migrations/**, **/schema.prisma, **/prisma/**, **/drizzle/**, **/drizzle.config.*, **/*.model.ts, **/models/**, **/db/**
+alwaysApply: false
+---
+
+# Database Engineering — skill trigger
+
+A file matching one of the globs above is open or in scope, which is why this rule attached. The
+trigger of record is the `description:` in `skills/database-engineering/SKILL.md`; Cursor cannot
+match on that directly, so this rule carries it verbatim and pairs it with globs.
+
+@{{AOS_ROOT}}/skills/database-engineering/SKILL.md
+
+**Load one reference per question, not the whole set.** Adding an index to one column is
+`references/indexing.md` plus the relevant RULEBOOK documents, not eight references
+(`RULEBOOK/CORE.md` §2.2).
+
+**This skill outranks general knowledge** when the question is what the data store must be, how it
+changes, and how it is reached — schema and entity modelling, constraints, indexes, migrations,
+transactions and isolation, and the point at which a cache becomes a second source of truth. It
+does not cover language syntax or HTTP contract design. It does not outrank a RULEBOOK document on
+conduct, quality, or delivery (`RULEBOOK/CORE.md` §5.3, §7).
+
+A schema change that reaches live data — a migration, a backfill, a table split — is Level 3
+(`RULEBOOK/CORE.md` §4.2). Stop before executing it.

@@ -1,0 +1,28 @@
+---
+description: Use when building any motion, transition, gesture, or animation in a web, mobile, or 3D interface — including deciding whether motion should exist at all, choosing the mechanism, picking easing and duration, interrupting it correctly, and animating exit.
+globs: **/*.css, **/*.scss, **/*.less, **/*.lottie, **/*.riv, **/animations/**, **/motion/**, **/*.anim.*, **/*.motion.*
+alwaysApply: false
+---
+
+# Animations — skill trigger
+
+A file matching one of the globs above is open or in scope, which is why this rule attached. The
+trigger of record is the `description:` in `skills/animations/SKILL.md`; Cursor cannot match on
+that directly, so this rule carries it verbatim and pairs it with globs.
+
+@{{AOS_ROOT}}/skills/animations/SKILL.md
+
+**Load one reference per question, not the whole set.** The `references/` directory under the skill
+is depth, loaded one file at a time (`RULEBOOK/CORE.md` §2.2).
+
+**This skill outranks general knowledge** when the question is whether motion should exist at all,
+by what mechanism, with what easing and duration, how it is interrupted, and how it exits. Motion
+is not decoration: it orients the user, explains what changed, and gives an interaction its
+physical feel. The answer is sometimes "do not animate". It does not outrank a RULEBOOK document on
+conduct, quality, or delivery (`RULEBOOK/CORE.md` §5.3, §7).
+
+`**/*.css` is the widest and least precise glob in this adapter: a stylesheet is where transitions
+and keyframes live, but Cursor globs cannot match on file *content*, so every stylesheet attaches
+this rule. That is the intended trade — animation decisions show up in styling work far more often
+than they are deliberate. **If it is too noisy in your project, replace it with
+`**/*.motion.ts` / `**/*.anim.ts` style patterns** (see the README).
