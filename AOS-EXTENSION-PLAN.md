@@ -38,7 +38,7 @@ Files: **206 under `skills/` (198 originals plus 8 diagram references), all writ
 | `README.md` status section stale through most of the build | Updated |
 | 7 files cited the lifecycle document under the misspelled name (2 of them mine) | Normalised against the on-disk filename |
 | **16 `RULEBOOK/CORE.md §6.N` citations pointed at a numbered list, not subsections** | Changed to `§6, non-negotiable N` |
-| **2 files cited `RULEBOOK/CODE-QUALITY.md §2.9` — that section does not exist; it is `ENGINEERING-PHILOSOPHY.md §2.9` (Consistency)** | Fixed in `backend/SKILL.md` and `design/SKILL.md`. Found by the Cursor adapter agent, who fixed its own copies and left the skills for me. |
+| **2 files cited a §2.9 anchor on CODE-QUALITY — that section does not exist there; Consistency is §2.9 of ENGINEERING-PHILOSOPHY** | Fixed in `backend/SKILL.md` and `design/SKILL.md`. Found by the Cursor adapter agent, which fixed its own copies and left the skills for me. |
 | **Mojibake in 10 files** — `Â§` and `â€”`, double-encoded UTF-8 | Detected by comparing rendered output against the read tool; repaired with a character map. Repo now reports 0. |
 
 ### Final verification (all checks green)

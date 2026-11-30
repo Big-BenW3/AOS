@@ -81,11 +81,11 @@ useEffect(() => {
 
 ## 4. Image memory — the single biggest cause of OOM
 
-A decoded image is not compressed. A 4000Ã—3000 photograph as a 32-bit ARGB bitmap is **46 MB**. Three of them in a list is an app kill.
+A decoded image is not compressed. A 4000×3000 photograph as a 32-bit ARGB bitmap is **46 MB**. Three of them in a list is an app kill.
 
 The rules:
 
-- **Request the size you will render, not the size you were given.** Server-side resizing or a CDN transform is the right answer; decoding a full-resolution photo to display it in a 90Ã—90 avatar is wasteful by a factor of a thousand.
+- **Request the size you will render, not the size you were given.** Server-side resizing or a CDN transform is the right answer; decoding a full-resolution photo to display it in a 90×90 avatar is wasteful by a factor of a thousand.
 - **Set a decode size on the client where the source allows it** — `resizeMode` controls *layout*, not decoding. It does not reduce memory by itself.
 - **`resizeMode` values are layout instructions.** `cover` and `contain` change the visible bounds; `center` renders at native size and clips; `stretch` distorts. None of them reduces the decoded bitmap.
 - **Bound the cache and reuse it.** The platform image loaders (Fresco on Android, SDWebImage on iOS) already manage an in-memory bitmap cache; bypassing them with a custom decoder forfeits that.
@@ -110,7 +110,7 @@ The rules:
 | Prop | Effect |
 |---|---|
 | `initialNumToRender` | Rows rendered on the first pass. Too high hurts startup; too low shows blanks on fast scroll. |
-| `windowSize` | The number of screen-heights kept mounted beyond the viewport. Default is 10Ã— viewport, which is far more than most lists need — **set it to 3”“5.** |
+| `windowSize` | The number of screen-heights kept mounted beyond the viewport. Default is 10× viewport, which is far more than most lists need — **set it to 3–5.** |
 | `maxToRenderPerBatch` | Rows added per batch during a scroll. Lower reduces per-frame work. |
 | `removeClippedSubviews` | Android: detaches off-screen views from the view hierarchy (the internal `shouldRidOfMutateClippedSubviews` path). |
 | `getItemLayout` | Skips measuring before scrolling to an index; removes the scroll jump on `scrollToIndex`. |

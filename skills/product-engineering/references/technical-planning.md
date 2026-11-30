@@ -107,7 +107,7 @@ Estimate the parts you understand with a number. Estimate the parts you do not u
 | Situation | Honest output |
 |---|---|
 | Understood, done before | "4 hours — same pattern as the existing tasks endpoint" |
-| Understood, new code | "1 day, Â±50%" |
+| Understood, new code | "1 day, ±50%" |
 | Not understood | "Unknown. Requires a 2-hour spike to determine whether the provider supports server-side filtering at this version. I will report after the spike." |
 | Depends on a decision not yet made | "Cannot estimate until Q2 is answered; the two answers differ by roughly a factor of three" |
 
@@ -115,7 +115,7 @@ Estimate the parts you understand with a number. Estimate the parts you do not u
 
 - **Never produce a number for an unknown.** A fabricated estimate is a plan-shaped lie, and it will be treated as a commitment.
 - **Estimate the path, not the happy path.** Include the error handling, the empty states, the tests, and the migration. The commonest estimation error is counting the code and forgetting the work.
-- **Include the work you have not thought of yet.** It exists, and it is usually 20”“40% of the total. Say so.
+- **Include the work you have not thought of yet.** It exists, and it is usually 20–40% of the total. Say so.
 - **Revise the estimate when reality contradicts it**, and say that you are revising it (`RULEBOOK/COMMUNICATION.md` §3).
 - **Record the estimate against the plan**, so the next plan can be calibrated against what actually happened.
 
@@ -216,7 +216,7 @@ to redo, so it follows the endpoints rather than preceding them.
   Archived-section semantics are wrong.
 - Before Step 6: all visual evidence captured.
 
-**Estimate.** Step 1: 1h. Step 2: 3h (pattern exists). Step 3: 2h. Step 4: 4h Â±50% —
+**Estimate.** Step 1: 1h. Step 2: 3h (pattern exists). Step 3: 2h. Step 4: 4h ±50% —
 the state surface is the unknown, and there are four states. Step 5: 2h. Step 6: 3h.
 **Not included in the estimate:** anything D3 (invite semantics) turns out to need;
 the regression suite runtime; and 25% for work not yet identified. If Step 4 exceeds
@@ -231,9 +231,9 @@ That plan is reviewable: the ordering has a stated reason, the unknowns are name
 |---|---|
 | `RULEBOOK/SOFTWARE-DEVELOPMENT-LIFECYCLE.md` §5 | The stage this reference executes; §12.2 the combination paths |
 | `RULEBOOK/CORE.md` §4 and §8 | The authority levels, and identifying critical decisions before Stage 6 |
-| `RULEBOOK/DECISION-MAKING.md` §4”“5 | Which level a decision is; the record |
+| `RULEBOOK/DECISION-MAKING.md` §4–5 | Which level a decision is; the record |
 | `RULEBOOK/PROBLEM-SOLVING.md` §4 | Spikes and timeboxes |
-| `RULEBOOK/COMMUNICATION.md` §2”“3 | What is communicated before and during; checkpoint cadence |
+| `RULEBOOK/COMMUNICATION.md` §2–3 | What is communicated before and during; checkpoint cadence |
 | `references/mvp-scoping.md` | The scope the plan implements |
 | `references/requirements-analysis.md` | The problem statement the plan starts from |
 | `skills/system-design/` | Stage 5 — the structure that follows an approved plan |
