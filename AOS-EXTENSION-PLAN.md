@@ -56,6 +56,14 @@ Files: **206 under `skills/` (198 originals plus 8 diagram references), all writ
 | Malformed markdown | 0 |
 | Mojibake | 0 |
 
+**A limitation the content review exposed, worth keeping visible:** the citation
+machinery verifies that a claim *has* a citation, not that the number beside it is
+right. Three of the thirteen wrong claims sat in tables captioned with a source name,
+where the citation was correct and the content was not. Path and anchor integrity is a
+necessary condition and not a sufficient one. `AOS-CONTENT-REVIEW.md` is the first pass
+at the part that cannot be automated: 117 claims assessed, 28 sourced, 48 assessed by
+reasoning, 24 unconfirmed.
+
 ## 2b. Final verification (all checks green)
 
 | Check | Result |
