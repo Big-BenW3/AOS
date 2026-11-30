@@ -22,11 +22,16 @@ graph TD
     subgraph "Access"
         A[adapters/<br/>how a specific agent loads all of the above]
     end
+    subgraph "Evidence"
+        E[eval/<br/>whether any of it changes behaviour]
+    end
     R --> S
     R --> W
     S --> P[Implementation]
     W --> P
     A --> R
+    E --> R
+    E --> A
 ```
 
 | Folder | Role | Loaded |
@@ -99,8 +104,11 @@ The load model is deliberately **not** "read everything." Proportional to conseq
 | `skills/` | **Complete** — 19 skills, 206 files, ~48,000 lines. 19 `SKILL.md` on the 15-section template; 186 references each ending in a failure-modes section; 58 diagrams across 8 diagram references. |
 | `workflows/` | **Complete** — 7 procedures, each mapped to lifecycle stages and to the skills the task type needs. |
 | `adapters/` | **Complete** — Claude Code, Codex, Cursor, and Generic. 50 files. |
+| `eval/` | **Built, unrun** — 6 two-arm tasks, assembled prompts, and the scoring rubric. |
 
-**All four layers are written and cross-referenced.** Every `skills/`, `rulebook/`, `workflow/` and `adapter/` path cited anywhere in the repository resolves — 698 cited paths across workflows and adapters alone, 0 broken.
+**All layers are written and cross-referenced.** Every `skills/`, `rulebook/`, `workflow/` and `adapter/` path cited anywhere in the repository resolves — 698 cited paths across workflows and adapters alone, 0 broken. `tools/verify.ps1` re-runs those checks after any edit.
+
+**The repository has been written but never run.** `eval/` exists to answer whether loading it changes behaviour. See `eval/README.md`.
 
 ## The four layers, loadable
 
